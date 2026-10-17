@@ -24,10 +24,10 @@ function indigo_is_placeholder(string $value): bool
     return $value === '' || stripos($value, 'REPLACE_WITH') !== false;
 }
 
-// --- cPanel mailbox SMTP (Email Accounts -> sales@indigohouse.la) ---
-define('SMTP_HOST', 'mail.indigohouse.la');   // usually mail.yourdomain.com, or the server hostname your host gave you
-define('SMTP_PORT', 587);                     // 587 for STARTTLS, or 465 for SMTPS (implicit SSL)
-define('SMTP_SECURE', 'tls');                 // 'tls' for port 587, 'ssl' for port 465
+// --- Hostinger mailbox SMTP (hPanel -> Emails -> sales@indigohouse.la) ---
+define('SMTP_HOST', 'smtp.hostinger.com');    // Hostinger's SMTP server (mail.indigohouse.la does not exist)
+define('SMTP_PORT', 465);                     // 465 for SMTPS (implicit SSL), or 587 for STARTTLS
+define('SMTP_SECURE', 'ssl');                 // 'ssl' for port 465, 'tls' for port 587
 define('SMTP_USERNAME', 'sales@indigohouse.la');
 define('SMTP_PASSWORD', 'REPLACE_WITH_MAILBOX_PASSWORD');
 

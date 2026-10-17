@@ -85,8 +85,13 @@ grep -rl '?v=20261017' --include='*.html' . | grep -v blog/ \
   | xargs sed -i '' 's/?v=20261017/?v=NEWDATE/g'
 ```
 
-Deploy: commit + push, then cPanel → Git™ Version Control → Manage →
-Update from Remote → Deploy HEAD Commit (see `.cpanel.yml`).
+Deploy (Hostinger): commit + push, then hPanel → Websites → Manage →
+Advanced → Git → **Deploy** (or enable Auto Deployment via the GitHub webhook).
+Hostinger deploys the whole repo into `public_html`; the root `.htaccess`
+blocks the source-only files (README, sass/, blog/, package.json…).
+`mail/config.php` is not in git — it lives only on the server (copy
+`mail/config.example.php` and fill in the secrets). If you change CSS/JS,
+also flush hPanel → Performance → CDN cache if the version bump is skipped.
 
 ## Site architecture notes
 
