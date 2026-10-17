@@ -73,6 +73,21 @@ form endpoints work as soon as `mail/config.php` has real credentials;
 until then they return a clean "being set up" message with a WhatsApp/email
 fallback — see the mail config note below.
 
+## Deploying & cache-busting
+
+The live host (Hostinger) sits behind a CDN that caches CSS/JS for 7 days, so
+every local `css/*.css` and `js/*.js` link in the HTML carries a version query,
+e.g. `css/main.css?v=20261017`. **When you change any CSS or JS, bump the
+version** in all pages before deploying (use today's date):
+
+```bash
+grep -rl '?v=20261017' --include='*.html' . | grep -v blog/ \
+  | xargs sed -i '' 's/?v=20261017/?v=NEWDATE/g'
+```
+
+Deploy: commit + push, then cPanel → Git™ Version Control → Manage →
+Update from Remote → Deploy HEAD Commit (see `.cpanel.yml`).
+
 ## Site architecture notes
 
 - **No subdirectories per language.** Every language variant is a sibling file with a suffix: `page.html` (English/default), `page-lo.html`, `page-ja.html`, `page-ko.html`, `page-th.html`, `page-vi.html`. This matches the site's existing convention (chosen deliberately over a `/lo/`, `/ja/` folder structure to avoid restructuring already-indexed URLs).
