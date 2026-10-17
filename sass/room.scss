@@ -1,0 +1,18 @@
+// ── Indigo House 2026 — Room Detail Pages ──
+// Compiled separately from main.scss so room pages don't ship
+// homepage-only CSS (and vice versa). Shares the same partials
+// for tokens/reset/chrome so both bundles stay visually identical
+// for shared UI (nav, drawer, language switcher, footer, fonts).
+
+@use 'variables';
+@use 'reset';
+@use 'helpers';
+@use 'sections';
+@use 'nav';
+@use 'lang';
+@use 'footer';
+@use 'lao';
+@use 'ja';
+@use 'ko';
+@use 'th';
+@use 'room-detail';

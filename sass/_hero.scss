@@ -1,0 +1,380 @@
+@use 'variables' as *;
+
+// ═══════════════════════════════════════════
+// HERO — immersive full-bleed (homepage)
+// ═══════════════════════════════════════════
+.hero-feature {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 92vh;
+  min-height: 92svh;
+  overflow: hidden;
+  background: var(--deep);
+  padding: calc(var(--nav-h) + var(--space-xl)) 0 var(--space-lg);
+}
+
+.hf-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 38%;
+  }
+}
+
+// Crossfading slideshow slides.
+.hf-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+
+  picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &.is-active {
+    opacity: 1;
+    z-index: 1;
+
+    img { animation: hfKen 9s ease-out both; }
+  }
+}
+
+// Slider pagination — vertical dots, vertically centred on the right.
+.hf-dots {
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  transform: translateY(-50%);
+
+  button {
+    width: .6rem;
+    height: .6rem;
+    padding: 0;
+    background: rgba(15, 33, 54, .4);
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform var(--ease), background var(--ease),
+      border-color var(--ease);
+
+    &:hover,
+    &:focus-visible { border-color: var(--aged-gold); }
+
+    &.is-active {
+      background: var(--aged-gold);
+      border-color: var(--aged-gold);
+      transform: scale(1.25);
+    }
+  }
+}
+
+.hf-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(15, 33, 54, .94) 0%,
+    rgba(15, 33, 54, .6) 30%,
+    rgba(15, 33, 54, .12) 60%,
+    rgba(15, 33, 54, .5) 100%
+  );
+}
+
+.hf-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.hf-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.3rem, 6.2vw, 4.25rem);
+  line-height: 1.03;
+  letter-spacing: .005em;
+  color: var(--white);
+  max-width: 16ch;
+  text-shadow: 0 2px 24px rgba(15, 33, 54, .35);
+
+  em {
+    display: block;
+    font-style: italic;
+    color: var(--aged-gold);
+    font-size: .62em;
+    margin-top: .12em;
+  }
+}
+
+.hf-sub {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, .82);
+  max-width: 46ch;
+  margin-top: 1.4rem;
+}
+
+.hf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.hf-book {
+  @include btn-gold;
+  min-height: 54px;
+  padding: 1rem 2.15rem;
+  letter-spacing: .1em;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 38px rgba(15, 33, 54, .4);
+  }
+}
+
+.hf-explore {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .9);
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, .45);
+  transition: color var(--ease), border-color var(--ease);
+
+  &:hover {
+    color: var(--aged-gold);
+    border-color: var(--aged-gold);
+  }
+}
+
+.hf-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.35rem;
+  margin-top: 1.9rem;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+
+  span { position: relative; }
+
+  span + span::before {
+    content: '';
+    position: absolute;
+    left: -.7rem;
+    top: 50%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--aged-gold);
+    transform: translateY(-50%);
+  }
+}
+
+.hf-all {
+  position: absolute;
+  right: 1.25rem;
+  bottom: var(--space-lg);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: .7rem 1.05rem;
+  overflow: hidden;
+  background: rgba(15, 33, 54, .55);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 3px;
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  line-height: 1;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: transform var(--ease), box-shadow var(--ease),
+    border-color var(--ease), background var(--ease);
+
+  // Phones: text only — the thumbnail image is hidden.
+  picture,
+  .hf-all-txt svg { display: none; }
+
+  .hf-all-txt {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: inherit;
+  }
+
+  &:hover,
+  &:focus-visible {
+    animation: none;
+    transform: translateY(-2px);
+    border-color: var(--aged-gold);
+    background: rgba(15, 33, 54, .78);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .42);
+  }
+
+  // ── Tablet & desktop: larger photo-thumbnail card ──
+  @media (min-width: 768px) {
+    display: block;
+    width: 12rem;
+    height: 7.5rem;
+    padding: 0;
+    background: var(--deep);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .34);
+
+    picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hf-all-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s var(--ease);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top,
+        rgba(11, 26, 45, .92) 0%,
+        rgba(11, 26, 45, .3) 58%,
+        rgba(11, 26, 45, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hf-all-txt {
+      position: absolute;
+      left: .75rem;
+      right: .75rem;
+      bottom: .65rem;
+      z-index: 1;
+      color: var(--white);
+      font-size: 0.82rem;
+      letter-spacing: .1em;
+
+      svg { display: block; flex: none; }
+    }
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-4px);
+      background: var(--deep);
+
+      .hf-all-img { transform: scale(1.07); }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-feature { padding-bottom: calc(var(--space-lg) + 2.5rem); }
+  .hf-all { right: 1.25rem; bottom: 1.25rem; }
+  .hf-dots { display: none; }
+}
+
+@media (min-width: 768px) {
+  .hero-feature { min-height: 88vh; min-height: 88svh; }
+  .hf-all { right: 2rem; bottom: 2rem; }
+  .hf-dots { right: 2rem; }
+}
+
+@media (min-width: 1200px) {
+  .hf-inner { padding: 0 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hf-slide { transition: none; }
+  .hf-slide.is-active img { animation: none; }
+  .hf-book:hover { transform: none; }
+}
+
+// ═══════════════════════════════════════════
+// CINEMATIC ENTRANCE — staged first-paint reveal.
+// Wrapped in `no-preference` so reduced-motion visitors
+// get the fully-rendered hero instantly (no hidden state).
+// ═══════════════════════════════════════════
+@keyframes hfFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes hfRise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hfKen {
+  from { transform: scale(1.08); }
+  to   { transform: scale(1); }
+}
+
+// Attention loop — a gentle lift + soft gold halo that invites clicks.
+@keyframes hfAttn {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .34), 0 0 0 0 rgba(181, 154, 105, 0);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.025);
+    box-shadow: 0 20px 42px rgba(0, 0, 0, .44), 0 0 0 7px rgba(181, 154, 105, .16);
+  }
+}
+
+// NOTE: `$ease`/`var(--ease)` includes a duration (it is a transition
+// shorthand), so it must NOT be used as an animation timing-function.
+// Use the curve literal here.
+$ease-curve: cubic-bezier(.22, 1, .36, 1);
+
+@media (prefers-reduced-motion: no-preference) {
+  .hf-media   { animation: hfFade 1.2s $ease-curve both; }
+  .hf-scrim   { animation: hfFade 1.4s $ease-curve both; }
+  .hf-title   { animation: hfRise .95s $ease-curve .32s both; }
+  .hf-sub     { animation: hfRise .9s $ease-curve .50s both; }
+  .hf-actions { animation: hfRise .9s $ease-curve .66s both; }
+  .hf-proof   { animation: hfRise .9s $ease-curve .80s both; }
+  .hf-all     { animation: hfFade .9s $ease-curve .9s both; }
+}
+
+// Thumbnail (tablet/desktop): fade in, then loop the attention pulse.
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  .hf-all {
+    animation: hfFade .9s $ease-curve .9s both,
+               hfAttn 3.8s ease-in-out 2.4s infinite;
+  }
+}

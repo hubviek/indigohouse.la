@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520" role="img" aria-label="Indigo House Hotel — Luang Prabang">
+
+  <defs>
+    <style>
+      .serif { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+      .sans  { font-family: 'Montserrat', 'Lato', Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <!-- ░░ BACKGROUND ░░ -->
+  <g id="background">
+    <rect width="500" height="520" fill="#FEFAF6"/>
+  </g>
+
+  <!-- ░░ EMBLEM ░░ -->
+  <g id="emblem">
+
+    <!-- Medallion frame — double ring with gold cardinal accents -->
+    <g id="medallion-frame">
+      <circle cx="250" cy="195" r="130" fill="none" stroke="#3B3A8C" stroke-width="1.5"/>
+      <circle cx="250" cy="195" r="122" fill="none" stroke="#3B3A8C" stroke-width="0.5"/>
+      <!-- Gold accent dots at 12 / 3 / 6 / 9 o'clock -->
+      <circle cx="250" cy="65"  r="4.5" fill="#C9973A"/>
+      <circle cx="250" cy="325" r="4.5" fill="#C9973A"/>
+      <circle cx="120" cy="195" r="4.5" fill="#C9973A"/>
+      <circle cx="380" cy="195" r="4.5" fill="#C9973A"/>
+      <!-- Inner tick dashes (Art Deco) -->
+      <line x1="250" y1="69"  x2="250" y2="75"  stroke="#C9973A" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="250" y1="315" x2="250" y2="321" stroke="#C9973A" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="128" y1="195" x2="134" y2="195" stroke="#C9973A" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="366" y1="195" x2="372" y2="195" stroke="#C9973A" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Lao ogee / pointed arch — rendered first so figure sits in front -->
+    <g id="arch-element">
+      <path d="M 182,278 C 182,192 212,116 250,90 C 288,116 318,192 318,278"
+            fill="none" stroke="#3B3A8C" stroke-width="1.4"/>
+      <path d="M 190,278 C 190,198 216,125 250,101 C 284,125 310,198 310,278"
+            fill="none" stroke="#3B3A8C" stroke-width="0.55"/>
+    </g>
+
+    <!-- ── GIRL FIGURE ── -->
+    <g id="emblem-girl">
+
+      <!-- Hair ornament — gold jewelled pin -->
+      <circle cx="250" cy="77" r="5"  fill="#C9973A"/>
+      <line x1="247" y1="82" x2="247" y2="88" stroke="#C9973A" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="253" y1="82" x2="253" y2="88" stroke="#C9973A" stroke-width="1.5" stroke-linecap="round"/>
+
+      <!-- Hair bun / chignon -->
+      <ellipse cx="250" cy="101" rx="12" ry="15" fill="#3B3A8C"/>
+      <!-- Delicate gold wave detail on bun -->
+      <path d="M 242,98 Q 246,93 250,98 Q 254,93 258,98"
+            stroke="#C9973A" stroke-width="1" fill="none" stroke-linecap="round"/>
+
+      <!-- Head silhouette (indigo border) -->
+      <ellipse cx="250" cy="127" rx="19" ry="22" fill="#3B3A8C"/>
+
+      <!-- Face (cream interior) -->
+      <ellipse cx="250" cy="126" rx="14" ry="17" fill="#FEFAF6"/>
+
+      <!-- Eyes -->
+      <ellipse cx="244.5" cy="121" rx="2.8" ry="2.2" fill="#3B3A8C"/>
+      <ellipse cx="255.5" cy="121" rx="2.8" ry="2.2" fill="#3B3A8C"/>
+
+      <!-- Eyebrows -->
+      <path d="M 241,116 Q 244.5,114 248,115" stroke="#3B3A8C" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <path d="M 252,115 Q 255.5,114 259,116" stroke="#3B3A8C" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+
+      <!-- Lips (gold — warmth accent) -->
+      <path d="M 246,132 Q 250,135.5 254,132" stroke="#C9973A" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+      <!-- Neck -->
+      <rect x="244" y="148" width="12" height="10" rx="3" fill="#3B3A8C"/>
+
+      <!-- Traditional sabai / collar (gold) -->
+      <path d="M 232,158 Q 250,167 268,158"
+            stroke="#C9973A" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path d="M 234,161 Q 250,170 266,161"
+            stroke="#C9973A" stroke-width="1"   fill="none" stroke-linecap="round"/>
+
+      <!-- Left sleeve — prayer arm position -->
+      <path d="M 232,161 C 221,167 211,178 213,194 C 214,203 221,209 230,211"
+            stroke="#3B3A8C" stroke-width="13" fill="none" stroke-linecap="round"/>
+
+      <!-- Right sleeve — mirror -->
+      <path d="M 268,161 C 279,167 289,178 287,194 C 286,203 279,209 270,211"
+            stroke="#3B3A8C" stroke-width="13" fill="none" stroke-linecap="round"/>
+
+      <!-- Torso (over-paints sleeve join for seamless look) -->
+      <path d="M 232,161
+               C 225,165 221,180 223,196
+               C 224,204 229,209 236,211
+               L 264,211
+               C 271,209 276,204 277,196
+               C 279,180 275,165 268,161

@@ -1,0 +1,140 @@
+// ── Indigo House Brand Palette ──
+// Deep navy identity with warm neutrals and a muted gold accent used sparingly.
+$ink:          #142b45; // deep navy — brand primary (headings, key CTAs, dark bands)
+$indigo-mid:   #203b59; // secondary navy
+$indigo-soft:  #2e4a6b; // softened navy for tints
+$parchment:    #f7f6f2; // warm off-white — primary page background
+$aged-gold:    #b59a69; // muted gold accent — for use on dark surfaces
+$gold-ink:     #7d6233; // deep bronze gold — AA-accessible text accent on light surfaces
+$gold-wash:    #efe7d8; // pale gold tint
+$smoke:        #5f6670; // secondary text — cool neutral gray
+$mist:         #e8e7e2; // soft neutral gray — alternating section background
+$border:       #e5e7eb; // hairline border / divider
+$deep:         #0f2136; // darkest navy — cinematic bands & footer top
+$accent:       #b59a69;
+$white:        #ffffff;
+$text-body:    #252a30; // dark text
+
+// ── Typography ──
+$serif:  'Playfair Display', Georgia, serif;
+$sans:   'Instrument Sans', 'DM Sans', system-ui, sans-serif;
+$italic: 'Cormorant', Georgia, serif;
+
+// ── Layout ──
+$nav-h:     56px; // mobile base — bumped to 64px at tablet (768px) in _nav.scss
+$max-width: 1140px;
+
+// ── Spacing scale (single source of truth for vertical rhythm) ──
+$space-2xs: .375rem;
+$space-xs:  .75rem;
+$space-sm:  1.25rem;
+$space-md:  2rem;
+$space-lg:  3rem;
+$space-xl:  4.5rem;
+$space-2xl: 6.5rem;
+
+// ── Radius scale ──
+$radius-btn: 3px;
+$radius-sm:  4px;
+$radius-md:  8px;
+
+// ── Easing ──
+$ease: 0.4s cubic-bezier(.22, 1, .36, 1);
+
+// ═══════════════════════════════════════════
+// BUTTON SYSTEM — one foundation, three variants.
+// Included from the component partials so every CTA shares
+// the same height, padding, type size and interaction states.
+// ═══════════════════════════════════════════
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 50px;
+  padding: .8rem 1.7rem;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: $radius-btn;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--ease), color var(--ease),
+    border-color var(--ease), transform var(--ease), box-shadow var(--ease);
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// Primary — muted gold on navy text (hero, booking, key conversions)
+@mixin btn-gold {
+  @include btn-base;
+  background: var(--aged-gold);
+  color: var(--ink);
+
+  &:hover { background: var(--gold-wash); }
+}
+
+// Primary — navy on white text
+@mixin btn-navy {
+  @include btn-base;
+  background: var(--ink);
+  color: #fff;
+
+  &:hover { background: var(--indigo-mid); }
+}
+
+// Secondary — restrained outline
+@mixin btn-outline {
+  @include btn-base;
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--border);
+
+  &:hover {
+    border-color: var(--ink);
+    background: var(--parchment);
+  }
+}
+
+// ── CSS Custom Properties (runtime values used by JS) ──
+:root {
+  --ink:         #{$ink};
+  --indigo-mid:  #{$indigo-mid};
+  --indigo-soft: #{$indigo-soft};
+  --parchment:   #{$parchment};
+  --aged-gold:   #{$aged-gold};
+  --gold-ink:    #{$gold-ink};
+  --gold-wash:   #{$gold-wash};
+  --smoke:       #{$smoke};
+  --mist:        #{$mist};
+  --border:      #{$border};
+  --deep:        #{$deep};
+  --accent:      #{$accent};
+  --white:       #{$white};
+  --text-body:   #{$text-body};
+  --serif:       #{$serif};
+  --sans:        #{$sans};
+  --italic:      #{$italic};
+  --ease:        #{$ease};
+  --nav-h:       #{$nav-h};
+
+  // Spacing scale (mirrors the Sass tokens above for runtime use)
+  --space-2xs: #{$space-2xs};
+  --space-xs:  #{$space-xs};
+  --space-sm:  #{$space-sm};
+  --space-md:  #{$space-md};
+  --space-lg:  #{$space-lg};
+  --space-xl:  #{$space-xl};
+  --space-2xl: #{$space-2xl};
+}

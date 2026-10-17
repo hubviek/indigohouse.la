@@ -1,0 +1,430 @@
+@use 'variables' as *;
+
+// ═══════════════════════════════════════════
+// NAVBAR
+// ═══════════════════════════════════════════
+
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 300;
+  height: var(--nav-h);
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: background var(--ease), box-shadow var(--ease),
+    border-color var(--ease);
+  background: rgba(20, 43, 69, .97);
+  border-bottom: 1px solid rgba(181, 154, 105, .15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, .35);
+
+  &.scrolled,
+  &.solid {
+    border-color: rgba(181, 154, 105, .22);
+    box-shadow: 0 4px 32px rgba(0, 0, 0, .45);
+  }
+}
+
+// Homepage: sit transparently over the immersive hero until the page scrolls.
+#nav.nav-home:not(.scrolled):not(.solid) {
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+// ── Logo ──
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 300;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--white);
+  flex-shrink: 0;
+  white-space: nowrap;
+
+  em {
+    font-style: normal;
+    color: var(--aged-gold);
+  }
+}
+
+// ── Logo image sizing ──
+.nav-logo-img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .nav-logo-img { height: 48px; }
+}
+
+// ── Desktop nav links (hidden mobile/tablet) ──
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+  flex: 1;
+  justify-content: center;
+
+  li > a {
+    position: relative;
+    display: inline-block;
+    padding: .4rem .95rem;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    transition: color var(--ease);
+
+    // animated gold underline
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: .95rem;
+      right: .95rem;
+      height: 1px;
+      background: var(--aged-gold);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    &:hover {
+      color: var(--white);
+      &::after { transform: scaleX(1); }
+    }
+
+    &.active-link {
+      color: var(--aged-gold);
+      &::after { transform: scaleX(1); }
+    }
+  }
+}
+
+// ── Right cluster ──
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex-shrink: 0;
+}
+
+// ── Book Direct button ──
+// Visible at every width — compact on mobile, full-size from 640px+
+.nav-book {
+  @include btn-gold;
+  min-height: 44px;
+  padding: .55rem 1rem;
+  font-size: .9375rem;
+  letter-spacing: .09em;
+
+  &:hover { box-shadow: 0 6px 20px rgba(181, 154, 105, .3); }
+}
+
+// ── Burger ──
+// Hidden on desktop (900px+)
+.burger {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--ease), border-color var(--ease);
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background: rgba(255, 255, 255, .13);
+    border-color: rgba(181, 154, 105, .45);
+  }
+
+  span {
+    display: block;
+    width: 20px;
+    height: 1.5px;
+    background: rgba(255, 255, 255, .85);
+    border-radius: 2px;
+    transition: transform var(--ease), opacity var(--ease), width var(--ease);
+  }
+
+  &[aria-expanded="true"],
+  &.open {
+    span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    span:nth-child(2) { opacity: 0; }
+    span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  }
+}
+
+// ── Language switcher ──
+// Desktop nav appears from 1024px, where all seven links + the right cluster
+// fit. Sizes scale with the viewport (clamp) so the bar never overflows on
+// the 1024–1440 range common on laptops.
+@media (min-width: 1024px) {
+  #nav { padding: 0 clamp(1rem, 3vw, 4rem); }
+  .nav-logo { font-size: 1.35rem; }
+  .nav-logo-img { height: 48px; }
+
+  .nav-links {
+    display: flex;
+    gap: clamp(.05rem, .3vw, .15rem);
+  }
+
+  .nav-links li > a {
+    font-size: clamp(.82rem, .5vw + .42rem, 1.0625rem);
+    letter-spacing: clamp(.04em, .3vw, .1em);
+    padding: .4rem clamp(.5rem, .7vw, 1.15rem);
+  }
+
+  .nav-book {
+    min-height: 46px;
+    padding: .55rem clamp(.85rem, 1vw, 1.5rem);
+    font-size: clamp(.85rem, .35vw + .4rem, 1rem);
+    letter-spacing: .08em;
+  }
+
+  .burger { display: none; }
+}
+
+@media (min-width: 1200px) {
+  #nav { padding: 0 clamp(2.5rem, 4vw, 4rem); }
+}
+
+// ═══════════════════════════════════════════
+// OVERLAY
+// ═══════════════════════════════════════════
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 305; // above #nav (300) so the drawer + overlay sit on top of the persistent top bar while open
+  background: rgba(5, 10, 28, .7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+
+  &.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+
+
+// ═══════════════════════════════════════════
+// DRAWER — menu items only
+// ═══════════════════════════════════════════
+
+.drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  z-index: 310; // above .overlay (305) and #nav (300) so the drawer's own header/close button are visible and clickable
+  width: min(86vw, 340px);
+  display: flex;
+  flex-direction: column;
+  background: #0b1226;
+  border-left: 1px solid rgba(181, 154, 105, .14);
+  box-shadow: -16px 0 60px rgba(0, 0, 0, .55);
+  transform: translateX(100%);
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+  &.open { transform: translateX(0); }
+}
+
+@media (min-width: 480px) {
+  .drawer { width: min(70vw, 360px); }
+}
+@media (min-width: 640px) {
+  .drawer { width: min(60vw, 400px); }
+}
+@media (min-width: 768px) {
+  .drawer { width: min(50vw, 420px); }
+}
+
+// ── Drawer header ──
+.drawer-head {
+  height: var(--nav-h);
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+.drawer-logo {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 300;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--white);
+
+  em {
+    font-style: normal;
+    color: var(--aged-gold);
+  }
+}
+
+// ── Drawer logo image sizing ──
+.drawer-logo-img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .drawer-logo-img { height: 44px; }
+}
+
+.d-close {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, .8);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--ease), border-color var(--ease);
+
+  &:hover {
+    background: rgba(255, 255, 255, .13);
+    border-color: rgba(181, 154, 105, .45);
+  }
+}
+
+// ── Nav list ──
+.d-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  padding: .5rem 0;
+
+  li {
+    opacity: 0;
+    transform: translateX(12px);
+    transition: opacity .4s ease, transform .4s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: .85rem 1.5rem;
+    font-size: 1.0625rem;
+    font-weight: 400;
+    letter-spacing: .02em;
+    color: rgba(255, 255, 255, .72);
+    transition: color var(--ease), background var(--ease);
+    -webkit-tap-highlight-color: transparent;
+
+    &:hover,
+    &.active-page {
+      color: var(--white);
+      background: rgba(255, 255, 255, .05);
+    }
+
+    &.active-page { color: var(--aged-gold); }
+  }
+}
+
+.drawer.open .d-nav-list li {
+  opacity: 1;
+  transform: none;
+}
+
+// stagger the reveal
+.drawer.open .d-nav-list li:nth-child(1) { transition-delay: .06s; }
+.drawer.open .d-nav-list li:nth-child(2) { transition-delay: .1s; }
+.drawer.open .d-nav-list li:nth-child(3) { transition-delay: .14s; }
+.drawer.open .d-nav-list li:nth-child(4) { transition-delay: .18s; }
+.drawer.open .d-nav-list li:nth-child(5) { transition-delay: .22s; }
+.drawer.open .d-nav-list li:nth-child(6) { transition-delay: .26s; }
+
+.d-nav-divider {
+  height: 1px;
+  margin: .6rem 1.5rem;
+  background: rgba(255, 255, 255, .07);
+}
+
+// ── Drawer footer / direct-booking CTA ──
+.drawer-book {
+  margin-top: auto;
+  padding: 1.25rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(255, 255, 255, .06);
+}
+
+.drawer-book-btn {
+  @include btn-gold;
+  width: 100%;
+  min-height: 52px;
+  letter-spacing: .1em;
+}
+
+// ── Keyboard focus states ──
+.burger:focus-visible,
+.d-close:focus-visible,
+.nav-book:focus-visible,
+.nav-logo:focus-visible,
+.nav-links a:focus-visible,
+.d-nav-list a:focus-visible,
+.drawer-book-btn:focus-visible {
+  outline: 2px solid var(--aged-gold);
+  outline-offset: 2px;
+}
+
+// ── Compact header at very small widths ──
+// The right cluster (lang + Book Direct + burger) must never
+// exceed the viewport; tighten it as space runs out.
+@media (max-width: 480px) {
+  .nav-right { gap: .4rem; }
+
+  .nav-book {
+    padding: .5rem .85rem;
+    font-size: .875rem;
+    letter-spacing: .06em;
+  }
+}
+
+@media (max-width: 380px) {
+  #nav { padding: 0 1rem; }
+
+  // Flag only — drop the code + chevron to reclaim ~40px
+  .lang-btn {
+    padding: .5rem .6rem;
+    .lang-code,
+    .lang-chevron { display: none; }
+  }
+
+  .nav-book {
+    padding: .5rem .7rem;
+    font-size: .8125rem;
+  }
+}

@@ -1,0 +1,9 @@
+// ── Lao language font overrides ──
+// Applied when JS sets document.documentElement.lang = "lo"
+// Noto Sans Lao → heading, body, and italic text (matches nav-link font)
+
+html[lang="lo"] {
+  --sans:   'Noto Sans Lao', 'Instrument Sans', system-ui, sans-serif;
+  --serif:  'Noto Sans Lao', 'Playfair Display', Georgia, serif;
+  --italic: 'Noto Sans Lao', 'Cormorant', Georgia, serif;
+}

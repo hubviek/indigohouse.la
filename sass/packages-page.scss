@@ -1,0 +1,18 @@
+// ── Indigo House 2026 ──
+// Packages page — standalone stylesheet.
+// Self-contained: shared :root tokens, site chrome (nav / lang / drawer /
+// footer) and the packages page styles, so packages.html no longer depends
+// on the homepage SPA bundle (css/main.css).
+
+@use 'variables';
+@use 'reset';
+@use 'helpers';
+@use 'nav';
+@use 'lang';
+@use 'lao';
+@use 'ja';
+@use 'ko';
+@use 'th';
+@use 'packages';
+@use 'footer';
+@use 'responsive';

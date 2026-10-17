@@ -1,0 +1,9 @@
+// ── Thai language font overrides ──
+// Applied via <html lang="th"> on index-th.html
+// Noto Serif Thai → display/heading text  |  Noto Sans Thai → body text
+
+html[lang="th"] {
+  --sans:   'Noto Sans Thai', 'Instrument Sans', system-ui, sans-serif;
+  --serif:  'Noto Serif Thai', 'Playfair Display', Georgia, serif;
+  --italic: 'Noto Serif Thai', 'Cormorant', Georgia, serif;
+}

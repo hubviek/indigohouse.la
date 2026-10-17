@@ -1,0 +1,68 @@
+// ── Section Base ──
+.section {
+  // Editorial vertical rhythm: tighter on phones, generous on desktop.
+  padding: clamp(3rem, 6vw, 5rem) 1.25rem;
+  contain: layout style;
+}
+
+.section-head { margin-bottom: 2.25rem; }
+
+// Home sections that present a centered editorial header (tag → short gold
+// rule → title → intro), matching the Rooms section. The `:has()` guard
+// targets only the header block, never the content grids that follow.
+.dining > .container > .reveal:has(.section-title),
+.reviews > .container > .reveal:has(.section-title),
+.packages > .container > .reveal:has(.section-title) {
+  text-align: center;
+
+  // Short gold rule, centered, sweeping outward from the middle.
+  .line-reveal {
+    width: 64px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    transform-origin: center;
+  }
+
+  // Keep the intro copy to a comfortable measure once centered.
+  .section-body {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: .9rem;
+  text-wrap: balance;
+
+  em {
+    font-style: italic;
+    color: var(--gold-ink);
+  }
+}
+
+.section-body {
+  font-size: 1.0625rem;
+  font-weight: 300;
+  color: var(--smoke);
+  line-height: 1.85;
+  max-width: 560px;
+
+  // Inline emphasis inside body copy: deep bronze reads as AA on light.
+  em {
+    font-style: italic;
+    color: var(--gold-ink);
+  }
+}
+
+.gold-rule {
+  height: 1px;
+  width: 3rem;
+  background: var(--aged-gold);
+  margin-bottom: 1.2rem;
+}

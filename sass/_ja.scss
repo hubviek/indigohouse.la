@@ -1,0 +1,9 @@
+// ── Japanese language font overrides ──
+// Applied via <html lang="ja"> on index-ja.html
+// Noto Serif JP → display/heading text  |  Noto Sans JP → body text
+
+html[lang="ja"] {
+  --sans:   'Noto Sans JP', 'Instrument Sans', system-ui, sans-serif;
+  --serif:  'Noto Serif JP', 'Playfair Display', Georgia, serif;
+  --italic: 'Noto Serif JP', 'Cormorant', Georgia, serif;
+}

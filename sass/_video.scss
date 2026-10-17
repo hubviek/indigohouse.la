@@ -1,0 +1,149 @@
+// ── Hotel Video Section ──
+// Split editorial layout: intro copy beside the film facade.
+// Clicking the facade swaps in the YouTube embed and plays it inline.
+.hotel-video-section {
+  background: var(--deep);
+  padding: clamp(3rem, 6vw, 5rem) 0;
+}
+
+.hotel-video-section .container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hv-intro { margin: 0; }
+
+.video-facade {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  cursor: pointer;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: 0 16px 44px rgba(15, 33, 54, 0.34);
+  transition: box-shadow 0.4s ease, transform 0.4s cubic-bezier(.22, 1, .36, 1);
+}
+
+.video-facade:hover,
+.video-facade:focus-visible {
+  box-shadow: 0 26px 64px rgba(15, 33, 54, 0.5);
+  transform: translateY(-3px);
+}
+
+.video-facade:focus-visible {
+  outline: 2px solid var(--aged-gold);
+  outline-offset: 3px;
+}
+
+.vf-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.45s ease, transform 0.7s cubic-bezier(.22, 1, .36, 1);
+  filter: brightness(0.92);
+}
+
+.video-facade:hover .vf-thumb,
+.video-facade:focus-visible .vf-thumb {
+  filter: brightness(1);
+  transform: scale(1.04);
+}
+
+// Bottom scrim keeps the label legible without dimming the whole frame.
+.vf-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 42%;
+  background: linear-gradient(to top, rgba(15, 33, 54, 0.6), transparent);
+  pointer-events: none;
+}
+
+.vf-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 86px;
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(181, 154, 105, 0.96);
+  color: var(--ink);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 12px 40px rgba(15, 33, 54, 0.45);
+  transition: transform 0.35s cubic-bezier(.22, 1, .36, 1), background 0.3s ease;
+  pointer-events: none;
+}
+
+.vf-play svg {
+  width: 34px;
+  height: 34px;
+  margin-left: 3px;
+}
+
+.video-facade:hover .vf-play,
+.video-facade:focus-visible .vf-play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--aged-gold);
+}
+
+// Soft pulsing ring to invite the click.
+.vf-play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+@keyframes vfPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(181, 154, 105, 0.55); }
+  70%  { box-shadow: 0 0 0 24px rgba(181, 154, 105, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(181, 154, 105, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vf-play::after {
+    animation: vfPulse 2.6s ease-out infinite;
+  }
+}
+
+.vf-label {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 1.1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 14px rgba(15, 33, 54, 0.75);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .vf-play {
+    width: 96px;
+    height: 96px;
+  }
+  .vf-play svg {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+// Split: copy left, film right (mirrors the About section's media side).
+@media (min-width: 900px) {
+  .hotel-video-section .container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 3.5rem;
+  }
+}

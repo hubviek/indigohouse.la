@@ -1,0 +1,121 @@
+@use 'variables' as *;
+
+// ── Noise texture ──
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+
+// ── Page system ──
+.page { display: none; }
+.page.active { display: block; }
+
+// ── Accessibility ──
+// Consistent, visible keyboard focus for every interactive element.
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--aged-gold);
+  outline-offset: 2px;
+}
+
+// Respect the visitor's motion preference site-wide.
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+// ── Typography helpers ──
+.serif { font-family: var(--serif); }
+
+.tag-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  // Deep bronze reads as AA on the light surfaces most sections use.
+  // Dark sections re-tint this back to the brighter aged gold below.
+  color: var(--gold-ink);
+
+  &::before {
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+    opacity: .65;
+  }
+}
+
+// Dark surfaces on the site keep the brighter brand gold for eyebrows
+// and for italic emphasis inside dark section titles.
+// (Note: `.room-cta-band` is a LIGHT parchment band — it is not in this list.)
+.cta-band .tag-label,
+.hotel-video-section .tag-label,
+.hotel-video-section .section-title em {
+  color: var(--aged-gold);
+}
+
+// ── Layout ──
+.container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+// ── Reveal animations ──
+// Progressive enhancement: content is only hidden when JS is available
+// (and motion is allowed). Otherwise it renders fully visible.
+.reveal {
+  transition: opacity .85s var(--ease), transform .85s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.line-reveal {
+  display: block;
+  height: 1px;
+  background: var(--aged-gold);
+  transform-origin: left;
+  transition: transform .9s var(--ease);
+}
+
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+
+    &.vis {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .line-reveal {
+    transform: scaleX(0);
+    &.vis { transform: scaleX(1); }
+  }
+}
+
+// No animation for reduced-motion visitors — show final state at once.
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .line-reveal { transform: scaleX(1); }
+}

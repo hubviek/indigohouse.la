@@ -1,0 +1,15 @@
+// ── Indigo House 2026 — Terms & Conditions Page ──
+// Compiled separately so this single legal page doesn't ship
+// homepage/room-only CSS. Shares the same partials for tokens/
+// reset/chrome so this bundle stays visually identical to the
+// rest of the site for shared UI (nav, drawer, footer, fonts).
+// No lang/lao/ja/ko/th — this page has no translated variants
+// and renders no language switcher.
+
+@use 'variables';
+@use 'reset';
+@use 'helpers';
+@use 'sections';
+@use 'nav';
+@use 'footer';
+@use 'legal-content';

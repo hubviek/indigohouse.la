@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# macOS
+.DS_Store
+
+# Archives
+*.zip
+
+# Secrets — real values live only on the server
+mail/config.php
+
+# Local WordPress test install (not part of the live site)
+blog/wp-local/
+
+# Editor / tooling
+.claude/

@@ -1,0 +1,28 @@
+{
+  "name": "indigohouse2026",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "sass": "sass --style compressed sass/main.scss css/main.css",
+    "sass:watch": "sass --watch sass/main.scss css/main.css",
+    "sass:room": "sass --style compressed sass/room.scss css/room.css",
+    "sass:room:watch": "sass --watch sass/room.scss css/room.css",
+    "sass:legal": "sass --style compressed sass/legal.scss css/legal.css",
+    "sass:legal:watch": "sass --watch sass/legal.scss css/legal.css",
+    "sass:pages": "sass --style compressed sass/pages.scss css/pages.css",
+    "sass:pages:watch": "sass --watch sass/pages.scss css/pages.css",
+    "sass:packages": "sass --style compressed sass/packages-page.scss css/packages-page.css",
+    "sass:packages:watch": "sass --watch sass/packages-page.scss css/packages-page.css",
+    "sass:all": "sass --style compressed sass/main.scss:css/main.css sass/room.scss:css/room.css sass/legal.scss:css/legal.css sass/pages.scss:css/pages.css sass/packages-page.scss:css/packages-page.css",
+    "sass:all:watch": "sass --watch sass/main.scss:css/main.css sass/room.scss:css/room.css sass/legal.scss:css/legal.css sass/pages.scss:css/pages.css sass/packages-page.scss:css/packages-page.css",
+    "dev": "php -S 127.0.0.1:8080",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "sprintdot",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "sass": "^1.100.0"
+  }
+}

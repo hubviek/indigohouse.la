@@ -1,0 +1,719 @@
+// ── Indigo House 2026 — Hub pages (rooms, cafe, experiences, gallery, contact) ──
+// Reconstructed as a maintained source file so it is no longer a build orphan.
+// Loaded after room.css by the hub-page templates. Reads shared :root tokens
+// (defined in variables.scss, already emitted by room.css) via var().
+
+@use 'variables' as *;
+
+.breadcrumb-bar{
+  background:var(--deep);
+  padding:calc(var(--nav-h) + 1rem) 1.25rem 1rem
+}
+.breadcrumb{
+  max-width:1140px;
+  margin:0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:0.4rem;
+  font-size:0.9375rem;
+  color:rgba(255, 255, 255, 0.72)
+}
+.breadcrumb a{
+  color:rgba(255,255,255,0.78);
+  transition:color var(--ease)
+}
+.breadcrumb a:hover{
+  color:var(--aged-gold)
+}
+.breadcrumb span[aria-current]{
+  color:var(--aged-gold)
+}
+.page-hero{
+  position:relative;
+  background:var(--deep);
+  padding:1.5rem 1.25rem 3.5rem;
+  overflow:hidden
+}
+.page-hero-img{
+  position:relative;
+  max-width:1140px;
+  margin:0 auto;
+  border-radius:5px;
+  overflow:hidden;
+  aspect-ratio:4/3
+}
+@media (min-width:700px){
+  .page-hero-img{
+  aspect-ratio:16/7
+}
+}
+.page-hero-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block
+}
+.page-hero-img::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(0deg,rgba(10,20,32,0.88) 0%,rgba(10,20,32,0.34) 58%,rgba(10,20,32,0.26) 100%),
+    linear-gradient(90deg,rgba(10,20,32,0.5) 0%,rgba(10,20,32,0.05) 70%)
+}
+.page-hero-text{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:clamp(1.25rem,4vw,2.25rem);
+  z-index:2;
+  max-width:1140px;
+  margin:0 auto;
+  padding:0 clamp(1.25rem,4vw,2rem)
+}
+.page-hero-eyebrow{
+  font-size:0.875rem;
+  font-weight:500;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--aged-gold);
+  margin-bottom:0.6rem;
+  display:block
+}
+.page-hero-title{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(2.1rem,5vw,3.4rem);
+  color:var(--white);
+  line-height:1.08;
+  max-width:760px
+}
+.page-hero-title em{
+  font-style:italic;
+  color:var(--aged-gold)
+}
+.content-section > p,
+.content-section > .section-lede{
+  max-width:760px
+}
+.content-section{
+  padding:clamp(3rem,6vw,5.5rem) 1.25rem;
+  max-width:1140px;
+  margin:0 auto
+}
+.content-section--tint{
+  background:var(--mist);
+  max-width:none;
+  padding-left:1.25rem;
+  padding-right:1.25rem
+}
+.content-section--tint > .content-inner{
+  max-width:1140px;
+  margin:0 auto
+}
+.section-eyebrow{
+  font-size:0.875rem;
+  font-weight:500;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--gold-ink);
+  display:block;
+  margin-bottom:0.7rem
+}
+.section-h2{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(1.9rem,4.2vw,2.85rem);
+  color:var(--ink);
+  line-height:1.15;
+  margin-bottom:1rem
+}
+.section-h2 em{
+  font-style:italic;
+  color:var(--gold-ink)
+}
+.section-lede{
+  font-size:1.125rem;
+  color:var(--smoke);
+  line-height:1.85;
+  max-width:680px;
+  margin-bottom:0.5rem
+}
+.content-grid{
+  display:grid;
+  gap:2.25rem;
+  margin-top:2rem
+}
+@media (min-width:800px){
+  .content-grid--3{
+  grid-template-columns:repeat(3,minmax(0,1fr))
+}
+}
+.content-grid img{
+  width:100%;
+  border-radius:4px;
+  display:block
+}
+.info-card{
+  background:var(--white);
+  border:1px solid rgba(20,43,69,0.06);
+  border-radius:5px;
+  padding:1.75rem
+}
+.info-card > picture{
+  display:block;
+  margin:-1.75rem -1.75rem 1.25rem;
+  overflow:hidden;
+  border-radius:5px 5px 0 0
+}
+.info-card > picture img{
+  display:block;
+  width:100%;
+  border-radius:0
+}
+.info-card h3{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:1.25rem;
+  color:var(--ink);
+  margin-bottom:0.6rem
+}
+.info-card p{
+  font-size:1.0625rem;
+  color:var(--smoke);
+  line-height:1.75
+}
+.info-card > a{
+  display:inline-block;
+  margin-top:.65rem;
+  color:var(--gold-ink);
+  font-weight:500;
+  transition:color var(--ease)
+}
+.info-card > a:hover{
+  color:var(--ink)
+}
+.content-grid--3 .info-card{
+  display:flex;
+  flex-direction:column
+}
+.content-grid--3 .info-card > a{
+  margin-top:auto;
+  padding-top:.9rem
+}
+.info-card-icon{
+  width:40px;
+  height:40px;
+  border-radius:2px;
+  background:var(--gold-wash);
+  color:var(--aged-gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:1rem
+}
+.info-card-icon svg{
+  width:20px;
+  height:20px
+}
+.cta-band{
+  background:var(--deep);
+  padding:3rem 1.25rem;
+  text-align:center
+}
+.cta-band-title{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(1.9rem,4.2vw,2.85rem);
+  color:var(--white);
+  margin-bottom:0.5rem
+}
+.cta-band-title em{
+  font-style:italic;
+  color:var(--aged-gold)
+}
+.cta-band-sub{
+  font-size:1.0625rem;
+  color:rgba(255,255,255,0.72);
+  margin-bottom:1.5rem
+}
+.cta-band-btn{
+  @include btn-gold;
+  white-space: normal;
+  min-height:54px;
+  letter-spacing:.1em;
+
+  &:hover{ transform:translateY(-2px) }
+}
+.gal-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0.6rem
+}
+@media (min-width:700px){
+  .gal-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))
+}
+}
+.gal-item{
+  position:relative;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  border-radius:3px;
+  cursor:pointer
+}
+.gal-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform 0.5s var(--ease)
+}
+.gal-item:hover img{
+  transform:scale(1.06)
+}
+.gal-cat{
+  position:absolute;
+  top:0.5rem;
+  left:0.5rem;
+  background:rgba(10,20,32,0.65);
+  color:var(--white);
+  font-size:0.8125rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:0.3rem 0.55rem;
+  border-radius:2px
+}
+.gal-filter-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0.5rem;
+  margin-bottom:1.75rem
+}
+.gal-filter-btn{
+  background:var(--white);
+  border:1px solid var(--border);
+  color:var(--smoke);
+  font-size:0.9375rem;
+  font-weight:500;
+  min-height:42px;
+  display:inline-flex;
+  align-items:center;
+  padding:0.5rem 1.15rem;
+  border-radius:999px;
+  cursor:pointer;
+  transition:all var(--ease)
+}
+.gal-filter-btn.active,.gal-filter-btn:hover{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--white)
+}
+.faq-title{
+  font-family:var(--serif);
+  font-size:1.75rem;
+  font-weight:300;
+  color:var(--ink);
+  margin-bottom:1.75rem
+}
+.faq-list{
+  display:flex;
+  flex-direction:column;
+  gap:0.5rem;
+  max-width:720px
+}
+.faq-item{
+  background:var(--white);
+  border:1px solid rgba(20,43,69,0.06);
+  border-radius:3px;
+  overflow:hidden
+}
+.faq-q{
+  width:100%;
+  text-align:left;
+  padding:1.1rem 1.25rem;
+  background:none;
+  border:none;
+  font-family:var(--sans);
+  font-size:1.0625rem;
+  font-weight:500;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:0.75rem;
+  cursor:pointer;
+  transition:background var(--ease)
+}
+.faq-q:hover{
+  background:var(--mist)
+}
+.faq-chevron{
+  font-size:0.875rem;
+  color:var(--gold-ink);
+  flex-shrink:0;
+  transition:transform 0.3s ease
+}
+.faq-item.open .faq-chevron{
+  transform:rotate(180deg)
+}
+.faq-a{
+  font-size:1.0625rem;
+  color:var(--smoke);
+  font-weight:300;
+  line-height:1.8;
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.45s ease,padding 0.3s ease;
+  padding:0 1.25rem
+}
+.faq-item.open .faq-a{
+  max-height:320px;
+  padding:0.25rem 1.25rem 1.1rem
+}
+.contact-grid{
+  display:grid;
+  gap:2rem;
+  margin-top:2rem
+}
+@media (min-width:900px){
+  .contact-grid{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)
+}
+}
+.contact-map{
+  border-radius:4px;
+  overflow:hidden;
+  border:1px solid rgba(20,43,69,0.08);
+  min-height:360px
+}
+.contact-map iframe{
+  width:100%;
+  height:100%;
+  min-height:360px;
+  border:0;
+  display:block
+}
+.contact-detail-list{
+  display:flex;
+  flex-direction:column;
+  gap:1.1rem
+}
+.contact-detail-item{
+  display:flex;
+  gap:0.85rem;
+  align-items:flex-start
+}
+.contact-detail-icon{
+  width:34px;
+  height:34px;
+  border-radius:2px;
+  background:var(--gold-wash);
+  color:var(--gold-ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0
+}
+.contact-detail-icon svg{
+  width:17px;
+  height:17px
+}
+.contact-detail-item h4{
+  font-size:1.0625rem;
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:0.2rem
+}
+.contact-detail-item p,.contact-detail-item a{
+  font-size:1.0625rem;
+  color:var(--smoke);
+  line-height:1.6
+}
+.contact-detail-item a:hover{
+  color:var(--gold-ink)
+}
+.sticky-book-bar{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:250;
+  background:var(--deep);
+  border-top:1px solid rgba(181,154,105,0.25);
+  padding:0.7rem 1rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem
+}
+@media (min-width:900px){
+  .sticky-book-bar{
+  display:none
+}
+}
+.sticky-book-text{
+  font-size:0.9375rem;
+  color:rgba(255,255,255,0.62)
+}
+.sticky-book-btn{
+  @include btn-gold;
+  min-height:46px;
+  padding:.6rem 1.25rem;
+  font-size:.9375rem;
+  letter-spacing:.08em;
+}
+.contact-form-band{
+  background:var(--deep);
+  padding:3.5rem 1.25rem
+}
+.contact-form-band .content-inner{
+  max-width:860px
+}
+.eq-title{
+  font-family:var(--serif);
+  font-size:1.75rem;
+  font-weight:300;
+  color:var(--white);
+  margin-bottom:.5rem
+}
+.eq-sub{
+  font-size:1.0625rem;
+  color:rgba(255,255,255,0.72);
+  font-weight:300;
+  margin-bottom:2rem
+}
+.eq-form{
+  display:flex;
+  flex-direction:column;
+  gap:.75rem
+}
+.eq-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:.75rem
+}
+.eq-field{
+  display:flex;
+  flex-direction:column;
+  gap:.3rem
+}
+.eq-label{
+  font-size:0.875rem;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.62)
+}
+.eq-input,.eq-textarea{
+  width:100%;
+  padding:.82rem 1rem;
+  border:1px solid hsla(0,0%,100%,.1);
+  border-radius:2px;
+  background:hsla(0,0%,100%,.05);
+  color:var(--white);
+  font-family:var(--sans);
+  font-size:1.0625rem;
+  outline:none;
+  transition:border-color var(--ease);
+  appearance:none;
+  -webkit-appearance:none
+}
+.eq-input::placeholder,.eq-textarea::placeholder{
+  color:rgba(255,255,255,0.5)
+}
+.eq-input:focus,.eq-textarea:focus{
+  border-color:rgba(181,154,105,.5)
+}
+.eq-textarea{
+  resize:vertical;
+  min-height:110px;
+  line-height:1.65
+}
+.eq-submit{
+  background:var(--aged-gold);
+  color:var(--ink);
+  border:none;
+  padding:.9rem 2rem;
+  border-radius:2px;
+  font-family:var(--sans);
+  font-size:0.9375rem;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background var(--ease),transform var(--ease);
+  width:100%
+}
+.eq-submit:disabled{
+  opacity:.6;
+  cursor:not-allowed
+}
+.eq-error{
+  display:none;
+  margin-top:.75rem;
+  padding:.75rem 1rem;
+  border-radius:2px;
+  background:rgba(200,60,60,.12);
+  border:1px solid rgba(200,60,60,.3);
+  color:#f3b4b4;
+  font-size:1.0625rem
+}
+.eq-error a{
+  color:#fff;
+  text-decoration:underline
+}
+.eq-success-msg{
+  display:none;
+  margin-top:.75rem;
+  text-align:center;
+  font-size:1.0625rem;
+  color:var(--aged-gold);
+  padding:.9rem;
+  background:rgba(181,154,105,.1);
+  border-radius:2px;
+  border:1px solid rgba(181,154,105,.2)
+}
+.cf-honeypot{
+  position:absolute;
+  left:-9999px;
+  width:1px;
+  height:1px;
+  overflow:hidden
+}
+.cf-turnstile-wrap{
+  margin-top:.5rem;
+  display:flex;
+  align-items:center;
+  min-height:65px
+}
+.cf-turnstile{
+  width:100%;
+  max-width:100%
+}
+.eq-noscript{
+  margin-top:1rem;
+  font-size:1.0625rem;
+  line-height:1.6;
+  color:rgba(255,255,255,.75)
+}
+.eq-noscript a{
+  color:var(--aged-gold);
+  text-decoration:underline
+}
+@media (min-width:700px){
+  .eq-row{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)
+}
+}
+
+// ── SPA room cards (mirrors sass/_rooms.scss) ─────────
+// rooms.html reuses the same .room-card UI as the homepage
+// "Twelve Rooms" section. Styles are duplicated here because the
+// hub-page templates load pages.css, not main.css.
+.room-card{
+  background:var(--white);
+  border:1px solid rgba(20,43,69,0.06);
+  border-radius:5px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition:transform var(--ease),box-shadow var(--ease),border-color var(--ease)
+}
+.room-card:hover{
+  box-shadow:0 18px 40px rgba(20,43,69,0.1);
+  border-color:rgba(181,154,105,0.5);
+  transform:translateY(-3px)
+}
+.room-img-w{
+  position:relative;
+  overflow:hidden
+}
+.room-card .room-img{
+  display:block;
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  border-radius:0;
+  transition:transform 0.7s cubic-bezier(.22,1,.36,1)
+}
+.room-card:hover .room-img{
+  transform:scale(1.04)
+}
+.room-tag{
+  position:absolute;
+  top:0.9rem;
+  left:0.9rem;
+  background:var(--aged-gold);
+  color:var(--ink);
+  font-size:0.8125rem;
+  font-weight:600;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  padding:0.24rem 0.65rem;
+  border-radius:2px
+}
+.room-body{
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  padding:1.35rem 1.4rem 1.5rem;
+  text-align:center
+}
+.room-type{
+  font-size:0.8125rem;
+  font-weight:500;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--gold-ink);
+  margin-bottom:0.35rem
+}
+.room-name{
+  font-family:var(--serif);
+  font-size:1.25rem;
+  font-weight:300;
+  color:var(--ink);
+  margin-bottom:0.7rem;
+  line-height:1.25
+}
+.room-desc{
+  font-size:1rem;
+  color:var(--smoke);
+  font-weight:300;
+  line-height:1.7;
+  margin-bottom:1.25rem
+}
+.room-foot{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:1rem 1.5rem;
+  margin-top:auto;
+  padding-top:1.1rem;
+  border-top:1px solid rgba(20,43,69,0.1)
+}
+.room-details{
+  font-size:0.875rem;
+  font-weight:500;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--ink);
+  border-bottom:1px solid rgba(20,43,69,0.3);
+  padding-bottom:1px;
+  white-space:nowrap;
+  transition:color var(--ease),border-color var(--ease)
+}
+.room-details:hover{
+  color:var(--gold-ink);
+  border-color:var(--gold-ink)
+}
+.room-cta{
+  @include btn-gold;
+  min-height:46px;
+  padding:0.7rem 1.45rem;
+  font-size:0.9375rem;
+  letter-spacing:0.08em
+}
+

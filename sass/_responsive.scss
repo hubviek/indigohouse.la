@@ -1,0 +1,153 @@
+// ── Responsive ──
+
+
+// ─────────────────────────────────────────────
+// 640px — two-column layouts begin
+// ─────────────────────────────────────────────
+@media (min-width: 640px) {
+
+  // Credibility band: 2×2 trust grid
+  .trust-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 2rem;
+  }
+
+  // Platform cards: keep 2-col (defined in _trust.scss), nothing extra needed
+
+  .rv-summary     { grid-template-columns: repeat(4, 1fr); }
+  .rv-grid        { grid-template-columns: repeat(2, 1fr); }
+  .pkg-grid       { grid-template-columns: repeat(2, 1fr); }
+  .blog-grid      { grid-template-columns: repeat(2, 1fr); }
+  .foot-grid      { grid-template-columns: 1fr 1fr; }
+}
+
+
+// ─────────────────────────────────────────────
+// 768px — tablet: larger spacing, 2-col content
+// ─────────────────────────────────────────────
+@media (min-width: 768px) {
+
+  // Increase section padding
+  .section          { padding: 5rem 1.5rem; }
+  .rooms            { padding: 5rem 0; }
+  .reviews          { padding: 5rem 1.5rem; }
+
+  .pkg-detail-grid {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .pkg-gallery { grid-template-columns: 1fr 1fr; }
+
+  .eq-grid     { grid-template-columns: minmax(0, 1fr) 300px; }
+  .eq-row      { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .terms-grid  { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+  // About: photo panel (stat set over it) beside the article, plus a
+  // 2-up numbered feature grid.
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  // Photo panel pins while the taller article scrolls beside it.
+  .about-img-wrap {
+    position: sticky;
+    top: 6rem;
+    min-height: clamp(400px, 42vw, 560px);
+  }
+
+  .feat-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+
+  // In a 2-up grid the first two entries sit on the top row.
+  .feat-row:nth-child(-n + 2) {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  // Dining: image + text side-by-side
+  .dining-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  // Location: map + info side-by-side
+  .location-grid { grid-template-columns: 1fr 1fr; }
+  .loc-map       { height: 100%; min-height: 440px; }
+
+  // Newsletter inline
+  .nl-form {
+    flex-direction: row;
+
+    .nl-btn { flex-shrink: 0; }
+  }
+
+  .bf-body { padding: 2rem; }
+
+  // Featured blog post: side-by-side on tablet
+  .blog-feat {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    .bf-img {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 280px;
+    }
+  }
+}
+
+
+// ─────────────────────────────────────────────
+// 900px — desktop: multi-col layouts (nav switches to desktop at 1024px)
+// ─────────────────────────────────────────────
+@media (min-width: 900px) {
+
+  // Section padding increase
+  .section  { padding: 5.5rem 1.5rem; }
+  .rooms    { padding: 5.5rem 0; }
+  .reviews  { padding: 5.5rem 1.5rem; }
+
+  // Credibility band: single 4-up row of trust points
+  .trust-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .plat-row { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+
+  .plat-card {
+    padding: 1.4rem 1.1rem;
+  }
+
+  .rv-grid          { grid-template-columns: repeat(3, 1fr); }
+  .pkg-grid         { grid-template-columns: repeat(3, 1fr); }
+  .blog-main-layout { grid-template-columns: 1fr 280px; }
+  .blog-grid        { grid-template-columns: repeat(2, 1fr); }
+
+  .foot-grid {
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 3rem;
+  }
+}
+
+
+// ─────────────────────────────────────────────
+// 1200px — large desktop
+// ─────────────────────────────────────────────
+@media (min-width: 1200px) {
+  .section          { padding: 6.5rem 2rem; }
+  .rooms            { padding: 6.5rem 0; }
+  .reviews          { padding: 6.5rem 2rem; }
+
+  .container        { padding: 0 2rem; }
+  .hero-content     { padding-left: 2rem; }
+
+  .loc-info         { padding: 4rem 2.5rem; }
+}

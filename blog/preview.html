@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indigo House Blog — Theme Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;1,300&family=Instrument+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="indigohouse-blog/style.css">
+
+<style>
+/* ── Preview-only: nav strip at very top ─────────────────────────────────── */
+.preview-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 32px;
+  background: #b8965a;
+  color: #0f172a;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: .6rem;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  z-index: 9999;
+  box-shadow: 0 1px 8px rgba(0,0,0,.2);
+}
+.preview-bar a {
+  color: #0f172a;
+  text-decoration: none;
+  padding: 0 .75rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid rgba(0,0,0,.12);
+  transition: background .2s;
+}
+.preview-bar a:first-child { border-left: 1px solid rgba(0,0,0,.12); }
+.preview-bar a:hover { background: rgba(0,0,0,.1); }
+.preview-bar a.active { background: rgba(0,0,0,.15); font-weight: 600; }
+
+/* Push body down by preview bar height */
+body { padding-top: 32px; }
+.site-header { top: 32px; }
+
+/* Section dividers in preview */
+.preview-section-label {
+  background: #1e2d50;
+  color: rgba(255,255,255,.4);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: .56rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: .35rem;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+/* ── Language switcher ─────────────────────────────────────────────────── */
+.lang-switcher { position: static; display: flex; align-items: center; }
+.lang-btn { display: flex; align-items: center; gap: .4rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 3px; padding: .42rem .65rem; cursor: pointer; color: rgba(255,255,255,.82); font-size: .65rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; transition: background .25s ease, border-color .25s ease; white-space: nowrap; min-height: 36px; -webkit-tap-highlight-color: transparent; }
+.lang-btn:hover { background: rgba(255,255,255,.14); border-color: rgba(184,150,90,.4); }
+.lang-flag { font-size: 1rem; line-height: 1; }
+.lang-code { font-size: .62rem; letter-spacing: .14em; }
+.lang-chevron { font-size: .48rem; color: rgba(255,255,255,.4); transition: transform .3s ease; margin-left: .1rem; }
+.lang-switcher.open .lang-chevron { transform: rotate(180deg); }
+.lang-dropdown { position: fixed; top: var(--nav-h); left: 0; right: 0; background: rgba(10,16,38,.98); border-top: 1px solid rgba(184,150,90,.2); border-bottom: 1px solid rgba(184,150,90,.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); opacity: 0; pointer-events: none; transform: translateY(-6px); transition: opacity .25s ease, transform .25s ease; z-index: 500; max-height: calc(100svh - var(--nav-h)); overflow-y: auto; }
+.lang-switcher.open .lang-dropdown { opacity: 1; pointer-events: all; transform: translateY(0); }
+.lang-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: .5rem; }
+.lang-option { display: flex; align-items: center; gap: .75rem; padding: .85rem 1rem; cursor: pointer; transition: background .25s ease; border-radius: 4px; min-height: 52px; -webkit-tap-highlight-color: transparent; }
+.lang-option:hover { background: rgba(255,255,255,.07); }
+.lang-option.active { background: rgba(184,150,90,.14); }
+.lang-option-flag { font-size: 1.3rem; flex-shrink: 0; width: 28px; text-align: center; }
+.lang-option-label { display: flex; flex-direction: column; gap: .06rem; }
+.lang-option-native { font-size: .8rem; font-weight: 400; color: var(--white); line-height: 1.2; }
+.lang-option-en { font-size: .62rem; color: rgba(255,255,255,.35); font-weight: 300; }
+.lang-option-code { margin-left: auto; font-size: .6rem; font-weight: 500; letter-spacing: .1em; color: rgba(184,150,90,.8); background: rgba(184,150,90,.12); padding: .18rem .45rem; border-radius: 2px; flex-shrink: 0; }
+@media (min-width: 900px) {
+  .lang-switcher { position: relative; }
+  .lang-dropdown { position: absolute; top: calc(100% + .7rem); right: 0; left: auto; min-width: 200px; max-height: none; border: 1px solid rgba(184,150,90,.2); border-radius: 6px; box-shadow: 0 20px 48px rgba(0,0,0,.6); overflow: hidden; transform: translateY(-8px); }
+  .lang-options-grid { display: block; padding: 0; }
+  .lang-option { border-radius: 0; border-bottom: 1px solid rgba(255,255,255,.05); min-height: auto; padding: .72rem 1rem; }
+  .lang-option:last-child { border-bottom: none; }
+  .lang-option-flag { font-size: 1.1rem; width: 24px; }
+  .lang-option-native { font-size: .78rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ── Preview navigation bar ──────────────────────────────────────────── -->
+<div class="preview-bar" role="navigation" aria-label="Preview sections">
+  <span style="opacity:.6;font-size:.55rem;">◈ THEME PREVIEW</span>
+  <a href="#preview-home"    class="active">Home</a>
+  <a href="#preview-single">Single Post</a>
+  <a href="#preview-archive">Archive</a>
+  <a href="#preview-404">404</a>
+  <a href="#preview-footer">Footer</a>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     SECTION 1 — HOME / BLOG INDEX
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div id="preview-home">
+<div class="preview-section-label">◈ HOME — BLOG INDEX</div>
+
+<!-- Header -->
+<header class="site-header scrolled" id="site-header" role="banner">
+  <div class="nav-inner">
+    <div class="site-logo">
+      <a href="#">
+        <img src="indigohouse-blog/images/logo-white.png" alt="Indigo House">
+      </a>
+    </div>
+
+    <nav aria-label="Primary navigation">
+      <ul class="nav-center">
+        <li><a href="https://indigohouse.la">Home</a></li>
+        <li><a href="https://indigohouse.la/#rooms">Rooms</a></li>
+        <li><a href="https://indigohouse.la/#dining">Dining</a></li>
+        <li><a href="https://indigohouse.la/#packages">Packages</a></li>
+        <li class="current-menu-item"><a href="#" aria-current="page">Journal</a></li>
+        <li><a href="https://indigohouse.la/#reviews">Reviews</a></li>
+        <li><a href="https://indigohouse.la/#location">Location</a></li>
+      </ul>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:.75rem;">
+      <div class="lang-switcher" id="langSwitcher">
+        <button class="lang-btn" onclick="toggleLangMenu(event)" aria-label="Change language">
+          <span class="lang-flag" id="navLangFlag">🇬🇧</span>
+          <span class="lang-code" id="navLangCode">EN</span>
+          <span class="lang-chevron">▼</span>
+        </button>
+        <div class="lang-dropdown" id="langDropdown">
+          <div class="lang-options-grid">
+            <div class="lang-option active" onclick="setLang('en', this)" data-lang="en">
+              <span class="lang-option-flag">🇬🇧</span>
+              <div class="lang-option-label"><span class="lang-option-native">English</span><span class="lang-option-en">English</span></div>
+              <span class="lang-option-code">EN</span>
+            </div>
+            <div class="lang-option" onclick="setLang('lo', this)" data-lang="lo">
+              <span class="lang-option-flag">🇱🇦</span>
+              <div class="lang-option-label"><span class="lang-option-native">ພາສາລາວ</span><span class="lang-option-en">Lao</span></div>
+              <span class="lang-option-code">LO</span>
+            </div>
+            <div class="lang-option" onclick="setLang('ja', this)" data-lang="ja">
+              <span class="lang-option-flag">🇯🇵</span>
+              <div class="lang-option-label"><span class="lang-option-native">日本語</span><span class="lang-option-en">Japanese</span></div>
+              <span class="lang-option-code">JA</span>
+            </div>
+            <div class="lang-option" onclick="setLang('ko', this)" data-lang="ko">
+              <span class="lang-option-flag">🇰🇷</span>
+              <div class="lang-option-label"><span class="lang-option-native">한국어</span><span class="lang-option-en">Korean</span></div>
+              <span class="lang-option-code">KO</span>
+            </div>
+            <div class="lang-option" onclick="setLang('th', this)" data-lang="th">
+              <span class="lang-option-flag">🇹🇭</span>
+              <div class="lang-option-label"><span class="lang-option-native">ภาษาไทย</span><span class="lang-option-en">Thai</span></div>
+              <span class="lang-option-code">TH</span>
+            </div>
+            <div class="lang-option" onclick="setLang('vi', this)" data-lang="vi">
+              <span class="lang-option-flag">🇻🇳</span>
+              <div class="lang-option-label"><span class="lang-option-native">Tiếng Việt</span><span class="lang-option-en">Vietnamese</span></div>
+              <span class="lang-option-code">VI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-book">
+        <a class="btn-book" href="https://live.ipms247.com/booking/book-rooms-288738" target="_blank" rel="noopener">Book Direct</a>
+      </div>
+      <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Blog Hero -->
+<section class="blog-hero" aria-label="Blog introduction">
+  <span class="eyebrow">Travel Inspiration</span>
+  <h1>Stories from <em>Luang Prabang</em></h1>
+  <p>Discoveries, guides, and moments from the heritage heart of Laos.</p>
+</section>
+
+<!-- Main content -->
+<main class="site-content" style="padding-top:2rem;">
+  <div class="site-container">
+
+    <!-- Featured post card -->
+    <section class="featured-post-section reveal is-visible" aria-label="Featured story">
+      <article class="featured-post-card">
+        <div class="featured-post-image">
+          <a href="#">
+            <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?w=1200&h=675&fit=crop&auto=format"
+                 alt="Temple at dawn in Luang Prabang"
+                 fetchpriority="high" loading="eager">
+          </a>
+        </div>
+        <div class="featured-post-body">
+          <a href="#" class="eyebrow post-category">Culture &amp; Heritage</a>
+          <h2><a href="#">Dawn Alms-Giving: A Guide to Witnessing Tak Bat Respectfully</a></h2>
+          <div class="featured-post-excerpt">
+            Each morning before sunrise, saffron-robed monks file silently through Luang Prabang's misty streets. Here is everything you need to know to observe this sacred ceremony with the respect it deserves.
+          </div>
+          <div class="featured-post-footer">
+            <span>By Somphet Keovilay &middot; 12 June 2026 &middot; 5 min read</span>
+            <a class="link-read-more" href="#">Read Full Story →</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Grid + Sidebar -->
+    <div class="content-sidebar-wrap posts-section">
+      <div class="posts-main">
+        <div class="section-label">
+          <span class="eyebrow">Latest Stories</span>
+        </div>
+
+        <div class="posts-grid" id="posts-grid" data-current-page="1" data-max-pages="4">
+
+          <!-- Card 1 -->
+          <div class="reveal is-visible">
+          <article class="post-card">
+            <a href="#" tabindex="-1" aria-hidden="true">
+              <div class="post-card-image">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&h=438&fit=crop&auto=format" loading="lazy" alt="Mekong river at sunset">
+              </div>
+            </a>
+            <div class="post-card-body">
+              <a href="#" class="eyebrow post-category">Nature</a>
+              <h2 class="post-card-title"><a href="#">Cruising the Mekong: A Slow-Boat Journey to Remember</a></h2>
+              <p class="post-card-excerpt">Two days, one wooden vessel, and 300 kilometres of river winding through limestone karsts and village life untouched by time…</p>
+            </div>
+            <footer class="post-card-footer">
+              <time>May 28, 2026</time>
+              <a class="link-read" href="#" aria-label="Read: Cruising the Mekong">Read →</a>
+            </footer>
+          </article>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="reveal is-visible">
+          <article class="post-card">
+            <a href="#" tabindex="-1" aria-hidden="true">
+              <div class="post-card-image">
+                <img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=700&h=438&fit=crop&auto=format" loading="lazy" alt="Lao food spread on table">
+              </div>
+            </a>
+            <div class="post-card-body">
+              <a href="#" class="eyebrow post-category">Food &amp; Drink</a>
+              <h2 class="post-card-title"><a href="#">Khao Niao &amp; Beyond: A Guide to Eating Like a Local</a></h2>
+              <p class="post-card-excerpt">Sticky rice is not a side dish here — it is the foundation of every meal, eaten with your hands, passed across generations…</p>
+            </div>
+            <footer class="post-card-footer">
+              <time>May 14, 2026</time>
+              <a class="link-read" href="#" aria-label="Read: Khao Niao and Beyond">Read →</a>
+            </footer>
+          </article>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="reveal is-visible">
+          <article class="post-card">
+            <a href="#" tabindex="-1" aria-hidden="true">
+              <div class="post-card-image">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&h=438&fit=crop&auto=format" loading="lazy" alt="Waterfall in jungle">
+              </div>
+            </a>
+            <div class="post-card-body">
+              <a href="#" class="eyebrow post-category">Day Trips</a>
+              <h2 class="post-card-title"><a href="#">Kuang Si Falls: The Turquoise Pools Worth Every Step</a></h2>
+              <p class="post-card-excerpt">Thirty kilometres south of the city, a series of tiered turquoise pools and a 50-metre cascade await. Arrive early, bring a sarong…</p>
+            </div>
+            <footer class="post-card-footer">
+              <time>Apr 30, 2026</time>
+              <a class="link-read" href="#" aria-label="Read: Kuang Si Falls">Read →</a>
+            </footer>
+          </article>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="reveal is-visible">
+          <article class="post-card">
+            <a href="#" tabindex="-1" aria-hidden="true">
+              <div class="post-card-image">
+                <img src="https://images.unsplash.com/photo-1540202404-a2f29cf7de3e?w=700&h=438&fit=crop&auto=format" loading="lazy" alt="Traditional weaving workshop">
+              </div>
+            </a>
+            <div class="post-card-body">
+              <a href="#" class="eyebrow post-category">Craft &amp; Culture</a>
+              <h2 class="post-card-title"><a href="#">Threads of Laos: The Living Art of Lao Silk Weaving</a></h2>
+              <p class="post-card-excerpt">In Ban Phanom village, families have been weaving silk on hand looms for centuries. Each pattern tells a story only the weaver can read…</p>
+            </div>
+            <footer class="post-card-footer">
+              <time>Apr 18, 2026</time>
+              <a class="link-read" href="#" aria-label="Read: Threads of Laos">Read →</a>
+            </footer>
+          </article>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="reveal is-visible">
+          <article class="post-card">
+            <a href="#" tabindex="-1" aria-hidden="true">
+              <div class="post-card-image">
+                <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=700&h=438&fit=crop&auto=format" loading="lazy" alt="Night market lanterns">
+              </div>
+            </a>
+            <div class="post-card-body">
+              <a href="#" class="eyebrow post-category">After Dark</a>
+              <h2 class="post-card-title"><a href="#">The Luang Prabang Night Market: What to Buy, What to Skip</a></h2>
+              <p class="post-card-excerpt">Every evening Sisavangvong Road transforms into a lantern-lit corridor of indigo textiles, silver jewellery, and hand-stamped paper goods…</p>
+            </div>
+            <footer class="post-card-footer">
+              <time>Apr 5, 2026</time>
+              <a class="link-read" href="#" aria-label="Read: Night Market guide">Read →</a>
+            </footer>
+          </article>
+          </div>
+
+          <!-- Card 6 — no image fallback -->
+          <div class="reveal is-visible">
+          <article class="post-card">
+            <a href="#" tabindex="-1" aria-hidden="true">
+              <div class="post-card-image post-card-no-image">
+                <span class="placeholder-icon">◈</span>
+              </div>
+            </a>
+            <div class="post-card-body">
+              <a href="#" class="eyebrow post-category">Travel Tips</a>
+              <h2 class="post-card-title"><a href="#">Best Time to Visit Luang Prabang: A Month-by-Month Guide</a></h2>
+              <p class="post-card-excerpt">From the cool dry season to the dramatic monsoon rains that turn the Mekong ochre — every season has its own reward…</p>
+            </div>
+            <footer class="post-card-footer">
+              <time>Mar 22, 2026</time>
+              <a class="link-read" href="#" aria-label="Read: Best Time to Visit">Read →</a>
+            </footer>
+          </article>
+          </div>
+
+        </div><!-- .posts-grid -->
+
+        <!-- Pagination -->
+        <nav class="indigo-pagination" aria-label="Posts navigation">
+          <a class="page-numbers prev" href="#">← Newer</a>
+          <a class="page-numbers" href="#">1</a>
+          <span class="page-numbers current" aria-current="page">2</span>
+          <a class="page-numbers" href="#">3</a>
+          <span class="page-numbers dots">&hellip;</span>
+          <a class="page-numbers" href="#">8</a>
+          <a class="page-numbers next" href="#">Older →</a>
+        </nav>
+
+      </div><!-- .posts-main -->
+
+      <!-- Sidebar -->
+      <aside class="sidebar" aria-label="Blog sidebar">
+
+        <div class="widget">
+          <h3 class="widget-title">About the Journal</h3>
+          <p style="font-size:.875rem;color:var(--smoke);line-height:1.7;margin:0;">Stories from the streets, temples, rivers, and tables of Luang Prabang — written by the team at Indigo House.</p>
+        </div>
+
+        <div class="widget">
+          <h3 class="widget-title">Recent Posts</h3>
+          <ul>
+            <li><a href="#">Dawn Alms-Giving: A Guide to Witnessing Tak Bat</a></li>
+            <li><a href="#">Cruising the Mekong: A Slow-Boat Journey</a></li>
+            <li><a href="#">Khao Niao &amp; Beyond: Eating Like a Local</a></li>
+            <li><a href="#">Kuang Si Falls: The Turquoise Pools</a></li>
+            <li><a href="#">The Night Market: What to Buy, What to Skip</a></li>
+          </ul>
+        </div>
+
+        <div class="widget widget_categories">
+          <h3 class="widget-title">Categories</h3>
+          <ul>
+            <li><a href="#">Culture &amp; Heritage</a></li>
+            <li><a href="#">Food &amp; Drink</a></li>
+            <li><a href="#">Day Trips</a></li>
+            <li><a href="#">Nature</a></li>
+            <li><a href="#">Craft &amp; Culture</a></li>
+            <li><a href="#">Travel Tips</a></li>
+          </ul>
+        </div>
+
+        <div class="widget">
+          <h3 class="widget-title">Tags</h3>
+          <div class="tagcloud">
+            <a href="#" style="font-size:.62rem!important;">Mekong</a>
+            <a href="#" style="font-size:.62rem!important;">temples</a>
+            <a href="#" style="font-size:.62rem!important;">slow travel</a>
+            <a href="#" style="font-size:.62rem!important;">Lao food</a>
+            <a href="#" style="font-size:.62rem!important;">heritage</a>
+            <a href="#" style="font-size:.62rem!important;">monks</a>
+            <a href="#" style="font-size:.62rem!important;">waterfalls</a>
+            <a href="#" style="font-size:.62rem!important;">silk</a>
+            <a href="#" style="font-size:.62rem!important;">night market</a>
+            <a href="#" style="font-size:.62rem!important;">UNESCO</a>
+          </div>
+        </div>
+
+        <!-- Hard-coded booking card -->
+        <div class="widget sidebar-booking">
+          <h3 class="widget-title">Ready to Visit?</h3>
+          <p>Twelve rooms, heritage courtyards, and the heart of Luang Prabang at your door.</p>
+          <a class="btn-sidebar-book" href="https://live.ipms247.com/booking/book-rooms-288738" target="_blank" rel="noopener">Book Direct — Best Rate ↗</a>
+        </div>
+
+      </aside>
+    </div><!-- .content-sidebar-wrap -->
+  </div><!-- .site-container -->
+</main>
+</div><!-- #preview-home -->
+
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     SECTION 2 — SINGLE POST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div id="preview-single">
+<div class="preview-section-label">◈ SINGLE POST</div>
+
+<!-- Post hero -->
+<section class="post-hero">
+  <a href="#" class="eyebrow post-category">Culture &amp; Heritage</a>
+  <h1>Dawn Alms-Giving: A Guide to Witnessing Tak Bat Respectfully</h1>
+  <div class="post-meta-row">
+    <span class="meta-author">
+      <img src="https://i.pravatar.cc/28?img=12" alt="Somphet Keovilay">
+      <a href="#">Somphet Keovilay</a>
+    </span>
+    <span class="sep">&middot;</span>
+    <time datetime="2026-06-12">12 June 2026</time>
+    <span class="sep">&middot;</span>
+    <span class="reading-time">5 min read</span>
+  </div>
+</section>
+
+<main class="site-content single-post-wrap">
+  <div class="entry-content-wrap">
+
+    <article class="post post-1">
+      <!-- Featured image -->
+      <div class="post-featured-image">
+        <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?w=1200&h=675&fit=crop&auto=format"
+             alt="Monks during Tak Bat ceremony at dawn"
+             fetchpriority="high" loading="eager">
+      </div>
+
+      <div class="entry-content">
+        <p>Every morning, before the city stirs, the monks of Luang Prabang file out of their temples in a river of saffron. This is <em>Tak Bat</em> — the alms-giving ceremony that has defined life here for centuries. To witness it is a privilege. To understand it, even more so.</p>
+
+        <h2>What is Tak Bat?</h2>
+        <p>Tak Bat (ຕັກບາດ) is the daily ritual in which Buddhist monks walk barefoot through the streets at dawn to receive offerings of food — primarily sticky rice — from lay people. In Luang Prabang, where the density of temples is the highest in all of Southeast Asia, this procession involves hundreds of monks and takes place along the main road and its side streets simultaneously.</p>
+
+        <blockquote>
+          The light at 5:30am in Luang Prabang is unlike anywhere else on earth. The monks move in silence. The whole city holds its breath.
+          <cite>— Indigo House Guest, February 2026</cite>
+        </blockquote>
+
+        <h2>How to Watch Without Causing Harm</h2>
+        <p>Over recent years, mass tourism has put pressure on this sacred ceremony. Flash photography, loud voices, and tourists thrusting cameras into monks' faces have disturbed what should be a meditative act. Here is how to be a respectful observer:</p>
+
+        <ul style="list-style:disc;margin-left:1.25rem;margin-bottom:1.5rem;">
+          <li>Arrive by 5:15am — the procession begins around 5:30am and is over in 30 minutes.</li>
+          <li>Dress modestly. Cover your shoulders and knees.</li>
+          <li>Stand back at least three metres from the procession.</li>
+          <li>No flash photography. Ideally, put the phone down entirely.</li>
+          <li>Speak in whispers or not at all.</li>
+          <li>Do not touch the monks or their bowls.</li>
+        </ul>
+
+        <h3>Should You Participate as a Donor?</h3>
+        <p>The ceremony invites lay people to give offerings. If you wish to participate, buy rice from local vendors the night before — not from the touts who push low-quality rice in plastic bags on the street. Kneel on the mat provided, offer the rice silently, and do not expect a smile or acknowledgement in return. The monks are meditating.</p>
+
+        <p>The best spot to observe — or gently participate — is along Sakkaline Road, near Wat Sene. The procession here is long and unhurried, moving through dappled light between ancient teak houses.</p>
+      </div><!-- .entry-content -->
+    </article>
+
+    <!-- Author box -->
+    <div class="author-box reveal is-visible">
+      <img src="https://i.pravatar.cc/64?img=12" alt="Somphet Keovilay" class="author-box-avatar">
+      <div class="author-box-body">
+        <span class="author-box-name">About the Author</span>
+        <p class="author-box-title">Somphet Keovilay</p>
+        <p class="author-box-bio">Born and raised in Luang Prabang, Somphet leads the Indigo House guest experience team and has been writing about Lao culture and travel for a decade.</p>
+      </div>
+    </div>
+
+    <!-- Prev / Next navigation -->
+    <nav class="post-navigation reveal is-visible" aria-label="Post navigation">
+      <a href="#" class="post-nav-card nav-prev">
+        <span class="post-nav-label">← Previous Story</span>
+        <span class="post-nav-title">The Luang Prabang Night Market: What to Buy, What to Skip</span>
+      </a>
+      <a href="#" class="post-nav-card nav-next">
+        <span class="post-nav-label">Next Story →</span>
+        <span class="post-nav-title">Kuang Si Falls: The Turquoise Pools Worth Every Step</span>
+      </a>
+    </nav>
+
+  </div><!-- .entry-content-wrap -->
+</main>
+
+<!-- Booking CTA -->
+<section class="booking-cta">
+  <div class="site-container" style="position:relative;z-index:1;">
+    <span class="eyebrow">Luang Prabang Awaits</span>
+    <h2>Stay With Us in Luang Prabang</h2>
+    <p>Twelve rooms, a heritage courtyard, and a team who know every corner of this ancient city.</p>
+    <a class="btn-book-cta" href="https://live.ipms247.com/booking/book-rooms-288738" target="_blank" rel="noopener">Book Your Stay</a>
+  </div>
+</section>
+
+<!-- Comments preview -->
+<section class="comments-area">
+  <h2 class="comments-title">3 Comments on &#8220;Dawn Alms-Giving&#8221;</h2>
+
+  <ol class="comment-list">
+    <li class="comment">
+      <div class="comment-meta">
+        <img src="https://i.pravatar.cc/36?img=5" class="avatar" alt="Marcus Webb">
+        <div>
+          <span class="comment-author-name">Marcus Webb</span>
+          <div class="comment-date"><time datetime="2026-06-13">June 13, 2026</time></div>
+        </div>
+      </div>
+      <div class="comment-body"><p>We followed this guide last week — absolute magic. Got there at 5:10am and had the street almost to ourselves for the first ten minutes. Thank you for writing this so thoughtfully.</p></div>
+    </li>
+    <li class="comment">
+      <div class="comment-meta">
+        <img src="https://i.pravatar.cc/36?img=9" class="avatar" alt="Nadia Korhonen">
+        <div>
+          <span class="comment-author-name">Nadia Korhonen</span>
+          <div class="comment-date"><time datetime="2026-06-14">June 14, 2026</time></div>
+        </div>
+      </div>
+      <div class="comment-body"><p>The tip about buying rice the night before made all the difference. The vendor outside Wat Xieng Thong had beautiful quality sticky rice already portioned into bamboo cups.</p></div>
+    </li>
+    <li class="comment bypostauthor">
+      <div class="comment-meta">
+        <img src="https://i.pravatar.cc/36?img=12" class="avatar" alt="Somphet Keovilay">
+        <div>
+          <span class="comment-author-name">Somphet Keovilay</span>
+          <div class="comment-date"><time datetime="2026-06-14">June 14, 2026</time></div>
+        </div>
+      </div>
+      <div class="comment-body"><p>So glad it helped, Nadia! That vendor has been there for years — his family has been offering alms supplies for three generations.</p></div>
+    </li>
+  </ol>
+
+  <!-- Comment form preview -->
+  <div class="comment-respond">
+    <h3 class="comment-reply-title">Leave a Comment</h3>
+    <div class="comment-form" style="display:grid;gap:0;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div>
+          <label>Name</label>
+          <input type="text" placeholder="Your name" style="display:block;width:100%;background:var(--parchment);border:1px solid var(--mist);border-radius:3px;padding:.65rem .9rem;font-size:.9rem;margin-bottom:1.1rem;">
+        </div>
+        <div>
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com" style="display:block;width:100%;background:var(--parchment);border:1px solid var(--mist);border-radius:3px;padding:.65rem .9rem;font-size:.9rem;margin-bottom:1.1rem;">
+        </div>
+      </div>
+      <label>Comment</label>
+      <textarea rows="4" placeholder="Your thoughts…" style="width:100%;background:var(--parchment);border:1px solid var(--mist);border-radius:3px;padding:.65rem .9rem;font-size:.9rem;resize:vertical;margin-bottom:1.1rem;font-family:inherit;"></textarea>
+      <div><input type="submit" value="Post Comment" style="display:inline-block;font-size:.65rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:var(--aged-gold);border:none;padding:.8rem 2rem;border-radius:3px;cursor:pointer;font-family:inherit;"></div>
+    </div>
+  </div>
+</section>
+</div><!-- #preview-single -->
+
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     SECTION 3 — ARCHIVE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div id="preview-archive">
+<div class="preview-section-label">◈ ARCHIVE — CATEGORY PAGE</div>
+
+<header class="archive-header">
+  <div class="site-container" style="position:relative;z-index:1;">
+    <h1>Category: <em>Food &amp; Drink</em></h1>
+    <p class="archive-description">Stories about Lao cuisine, restaurants, street food, and the culture of eating in Luang Prabang.</p>
+  </div>
+</header>
+
+<div class="site-content site-container" style="padding-top:2rem;padding-bottom:4rem;">
+  <div class="content-sidebar-wrap posts-section">
+    <div class="posts-main">
+      <div class="posts-grid">
+        <div class="reveal is-visible">
+          <article class="post-card">
+            <div class="post-card-image"><img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=700&h=438&fit=crop&auto=format" loading="lazy" alt="Lao food"></div>
+            <div class="post-card-body">
+              <a href="#" class="eyebrow post-category">Food &amp; Drink</a>
+              <h2 class="post-card-title"><a href="#">Khao Niao &amp; Beyond: Eating Like a Local</a></h2>
+              <p class="post-card-excerpt">Sticky rice is not a side dish here — it is the foundation of every meal, eaten with your hands…</p>
+            </div>
+            <footer class="post-card-footer"><time>May 14, 2026</time><a class="link-read" href="#">Read →</a></footer>
+          </article>
+        </div>
+        <div class="reveal is-visible">
+          <article class="post-card">
+            <div class="post-card-image"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&h=438&fit=crop&auto=format" loading="lazy" alt="Restaurant table"></div>
+            <div class="post-card-body">
+              <a href="#" class="eyebrow post-category">Food &amp; Drink</a>
+              <h2 class="post-card-title"><a href="#">The Best Restaurants in Luang Prabang Right Now</a></h2>
+              <p class="post-card-excerpt">From a rooftop overlooking the Mekong to a family kitchen on a back street — our current favourites…</p>
+            </div>
+            <footer class="post-card-footer"><time>Apr 2, 2026</time><a class="link-read" href="#">Read →</a></footer>
+          </article>
+        </div>
+      </div>
+      <nav class="indigo-pagination" aria-label="Posts navigation">
+        <span class="page-numbers current" aria-current="page">1</span>
+        <a class="page-numbers" href="#">2</a>
+        <a class="page-numbers next" href="#">Older →</a>
+      </nav>
+    </div>
+    <aside class="sidebar" aria-label="Blog sidebar">
+      <div class="widget">
+        <h3 class="widget-title">Categories</h3>
+        <ul>
+          <li><a href="#">Culture &amp; Heritage</a></li>
+          <li><a href="#" style="color:var(--aged-gold);font-weight:500;">Food &amp; Drink</a></li>
+          <li><a href="#">Day Trips</a></li>
+          <li><a href="#">Nature</a></li>
+          <li><a href="#">Travel Tips</a></li>
+        </ul>
+      </div>
+      <div class="widget sidebar-booking">
+        <h3 class="widget-title">Ready to Visit?</h3>
+        <p>Twelve rooms, heritage courtyards, and the heart of Luang Prabang at your door.</p>
+        <a class="btn-sidebar-book" href="#" target="_blank" rel="noopener">Book Direct — Best Rate ↗</a>
+      </div>
+    </aside>
+  </div>
+</div>
+</div><!-- #preview-archive -->
+
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     SECTION 4 — 404
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div id="preview-404">
+<div class="preview-section-label">◈ 404 ERROR PAGE</div>
+<div class="site-content">
+  <section class="error-404-section">
+    <div class="error-404-inner">
+      <span class="eyebrow">404 — Page Not Found</span>
+      <h1>Lost in Luang Prabang?</h1>
+      <p>The story you're looking for has wandered off. Perhaps it's exploring the Mekong. Try searching, or head back to the journal.</p>
+      <form role="search" class="search-form" style="max-width:480px;margin:0 auto 2rem;">
+        <label><span class="screen-reader-text">Search for:</span>
+          <input type="search" class="search-field" placeholder="Search stories…">
+        </label>
+        <button type="submit" class="search-submit">Search</button>
+      </form>
+      <p>
+        <a href="#preview-home" style="font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--aged-gold);border-bottom:1px solid currentColor;padding-bottom:2px;">
+          ← Return to Journal
+        </a>
+      </p>
+    </div>
+  </section>
+</div>
+</div><!-- #preview-404 -->
+
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     SECTION 5 — FOOTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div id="preview-footer">
+<div class="preview-section-label">◈ FOOTER</div>
+<footer class="site-footer">
+  <div class="site-container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="logo-text" style="font-family:'Playfair Display',serif;font-weight:300;font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;margin-bottom:.75rem;">
+          INDIGO <span class="house" style="color:var(--aged-gold);">HOUSE</span>
+        </div>
+        <p class="footer-tagline">A heritage hotel in the heart of Luang Prabang, where quiet luxury meets the soul of Laos.</p>
+        <div class="footer-social">
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">&#9632;</a>
+          <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">&#9654;</a>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <h3 class="footer-col-title">Navigate</h3>
+        <ul>
+          <li><a href="#">Journal</a></li>
+          <li><a href="https://indigohouse.la">Main Site</a></li>
+          <li><a href="#">All Stories</a></li>
+          <li><a href="https://live.ipms247.com/booking/book-rooms-288738" target="_blank" rel="noopener">Book Direct</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h3 class="footer-col-title">Contact</h3>
+        <p>
+          <a href="tel:+8562012345678">+856 20 1234 5678</a><br>
+          <a href="https://wa.me/8562012345678" target="_blank" rel="noopener">WhatsApp</a><br>
+          <a href="https://indigohouse.la">indigohouse.la</a>
+        </p>
+      </div>
+
+      <div class="footer-address">
+        <h3 class="footer-col-title">Find Us</h3>
+        <p>
+          Indigo House<br>
+          Luang Prabang<br>
+          Laos PDR<br><br>
+          <a href="https://live.ipms247.com/booking/book-rooms-288738" target="_blank" rel="noopener"
+             style="color:var(--aged-gold);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:1px;">
+            Book Your Stay ↗
+          </a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="site-container" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;width:100%;">
+      <span>&copy; 2026 Indigo House, Luang Prabang. All rights reserved.</span>
+      <nav style="display:flex;gap:1.5rem;" aria-label="Legal navigation">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</div><!-- #preview-footer -->
+
+
+<!-- ── Mobile Drawer (preview — rendered visible for inspection) ─────── -->
+<div style="background:var(--deep);padding:2rem 0;margin-top:0;">
+<div class="preview-section-label" style="margin-bottom:0;">◈ MOBILE DRAWER (340px wide)</div>
+<div style="display:flex;justify-content:center;padding:2rem 1.25rem;background:var(--parchment);">
+  <nav style="width:340px;background:linear-gradient(170deg,var(--indigo-mid),var(--deep));border:1px solid rgba(184,150,90,.3);border-radius:3px;overflow:hidden;font-family:'Instrument Sans',sans-serif;">
+    <div class="drawer-header">
+      <span class="drawer-logo"><img src="indigohouse-blog/images/logo-white.png" alt="Indigo House"></span>
+      <button class="drawer-close" aria-label="Close">&#x2715;</button>
+    </div>
+    <div class="drawer-nav">
+      <ul>
+        <li><a href="#"><span class="nav-icon">🏠</span> Home</a></li>
+        <li><a href="#"><span class="nav-icon">🛏</span> Rooms</a></li>
+        <li><a href="#"><span class="nav-icon">🍽</span> Dining</a></li>
+        <li><a href="#"><span class="nav-icon">✦</span> Packages</a></li>
+        <li style="border-bottom:1px solid rgba(255,255,255,.06);"><a href="#" style="color:var(--aged-gold);background:rgba(255,255,255,.04);"><span class="nav-icon">📖</span> Journal</a></li>
+        <li><a href="#"><span class="nav-icon">★</span> Reviews</a></li>
+        <li><a href="#"><span class="nav-icon">📍</span> Location</a></li>
+      </ul>
+    </div>
+    <div class="drawer-footer">
+      <a class="btn-book-drawer" href="#">Book Direct — Best Rate ↗</a>
+      <div class="drawer-contact">
+        <a href="#">📞 Call</a>
+        <a href="#">💬 WhatsApp</a>
+      </div>
+    </div>
+  </nav>
+</div>
+</div>
+
+
+<!-- ── Design Tokens reference strip ──────────────────────────────────── -->
+<div style="padding:3rem 1.25rem 4rem;background:var(--parchment);">
+<div class="preview-section-label" style="margin-bottom:2rem;">◈ DESIGN TOKENS — COLOUR PALETTE</div>
+<div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:1rem;font-family:'Instrument Sans',sans-serif;">
+  <div><div style="height:60px;background:#0f172a;border-radius:3px;margin-bottom:.4rem;"></div><div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke);">--ink<br><span style="color:var(--text-body);font-size:.65rem;">#0f172a</span></div></div>
+  <div><div style="height:60px;background:#1e2d50;border-radius:3px;margin-bottom:.4rem;"></div><div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke);">--indigo-mid<br><span style="color:var(--text-body);">#1e2d50</span></div></div>
+  <div><div style="height:60px;background:#253660;border-radius:3px;margin-bottom:.4rem;"></div><div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke);">--indigo-soft<br><span style="color:var(--text-body);">#253660</span></div></div>
+  <div><div style="height:60px;background:#0d1635;border-radius:3px;margin-bottom:.4rem;"></div><div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke);">--deep<br><span style="color:var(--text-body);">#0d1635</span></div></div>
+  <div><div style="height:60px;background:#b8965a;border-radius:3px;margin-bottom:.4rem;"></div><div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke);">--aged-gold<br><span style="color:var(--text-body);">#b8965a</span></div></div>
+  <div><div style="height:60px;background:#e8dcc8;border-radius:3px;margin-bottom:.4rem;border:1px solid var(--mist);"></div><div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke);">--gold-wash<br><span style="color:var(--text-body);">#e8dcc8</span></div></div>
+  <div><div style="height:60px;background:#f7f3ec;border-radius:3px;margin-bottom:.4rem;border:1px solid var(--mist);"></div><div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke);">--parchment<br><span style="color:var(--text-body);">#f7f3ec</span></div></div>
+  <div><div style="height:60px;background:#ede9e2;border-radius:3px;margin-bottom:.4rem;border:1px solid #d8d2c8;"></div><div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke);">--mist<br><span style="color:var(--text-body);">#ede9e2</span></div></div>
+  <div><div style="height:60px;background:#7a7570;border-radius:3px;margin-bottom:.4rem;"></div><div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke);">--smoke<br><span style="color:var(--text-body);">#7a7570</span></div></div>
+  <div><div style="height:60px;background:#c17f3e;border-radius:3px;margin-bottom:.4rem;"></div><div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke);">--accent<br><span style="color:var(--text-body);">#c17f3e</span></div></div>
+  <div><div style="height:60px;background:#2e2a26;border-radius:3px;margin-bottom:.4rem;"></div><div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke);">--text-body<br><span style="color:var(--text-body);">#2e2a26</span></div></div>
+  <div><div style="height:60px;background:#080706;border-radius:3px;margin-bottom:.4rem;"></div><div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke);">footer bg<br><span style="color:var(--text-body);">#080706</span></div></div>
+</div>
+</div>
+
+<script>
+/* Smooth-scroll preview nav + active state */
+document.querySelectorAll('.preview-bar a').forEach(function(link) {
+  link.addEventListener('click', function(e) {
+    document.querySelectorAll('.preview-bar a').forEach(function(l){ l.classList.remove('active'); });
+    link.classList.add('active');
+  });
+});
+
+/* Scroll nav demo */
+var header = document.getElementById('site-header');
+window.addEventListener('scroll', function() {
+  header.classList.toggle('scrolled', window.scrollY > 55);
+}, { passive: true });
+
+/* Hamburger toggle demo */
+var btn = document.querySelector('.nav-hamburger');
+if (btn) {
+  btn.addEventListener('click', function() {
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', !open);
+    btn.classList.toggle('is-open', !open);
+  });
+}
+
+/* Language switcher */
+var LANG_FLAGS = { en: '🇬🇧', lo: '🇱🇦', ja: '🇯🇵', ko: '🇰🇷', th: '🇹🇭', vi: '🇻🇳' };
+var LANG_CODES = { en: 'EN', lo: 'LO', ja: 'JA', ko: 'KO', th: 'TH', vi: 'VI' };
+function setLang(code, el) {
+  if (!LANG_FLAGS[code]) return;
+  var nf = document.getElementById('navLangFlag'), nc = document.getElementById('navLangCode');
+  if (nf) nf.textContent = LANG_FLAGS[code];
+  if (nc) nc.textContent = LANG_CODES[code];
+  document.querySelectorAll('.lang-option').forEach(function(o) { o.classList.toggle('active', o.dataset.lang === code); });
+  document.documentElement.lang = code;
+  var sw = document.getElementById('langSwitcher');
+  if (sw) sw.classList.remove('open');
+  localStorage.setItem('indigoLang', code);
+}
+function toggleLangMenu(e) {
+  e.stopPropagation();
+  var sw = document.getElementById('langSwitcher');
+  if (sw) sw.classList.toggle('open');
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('#langSwitcher')) {
+    var sw = document.getElementById('langSwitcher');
+    if (sw) sw.classList.remove('open');
+  }
+});
+var savedLang = localStorage.getItem('indigoLang');
+if (savedLang && LANG_FLAGS[savedLang] && savedLang !== 'en') setLang(savedLang);
+</script>
+</body>
+</html>

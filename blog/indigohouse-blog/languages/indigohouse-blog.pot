@@ -1,0 +1,429 @@
+# Copyright (C) 2024 Indigo House
+# This file is distributed under the same license as the Indigo House Blog package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Indigo House Blog 1.0.0\n"
+"Report-Msgid-Bugs-To: https://indigohouse.la\n"
+"POT-Creation-Date: 2024-01-01 00:00:00+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2024-01-01 00:00:00+00:00\n"
+"Last-Translator: Indigo House <info@indigohouse.la>\n"
+"Language-Team: Indigo House\n"
+"Language: en_US\n"
+"X-Generator: WP-CLI 2.x\n"
+"X-Domain: indigohouse-blog\n"
+
+#. Theme Name of the theme
+msgid "Indigo House Blog"
+msgstr ""
+
+#. Theme URI of the theme
+msgid "https://indigohouse.la"
+msgstr ""
+
+#. Author of the theme
+msgid "Indigo House"
+msgstr ""
+
+#. Description of the theme
+msgid "Minimal luxury blog theme for Indigo House, Luang Prabang. Indigo & aged-gold heritage aesthetic."
+msgstr ""
+
+#: header.php
+msgid "Skip to content"
+msgstr ""
+
+#: header.php
+msgid "Primary navigation"
+msgstr ""
+
+#: header.php
+msgid "Home"
+msgstr ""
+
+#: header.php
+msgid "Rooms"
+msgstr ""
+
+#: header.php
+msgid "Dining"
+msgstr ""
+
+#: header.php
+msgid "Packages"
+msgstr ""
+
+#: header.php
+msgid "Journal"
+msgstr ""
+
+#: header.php
+msgid "Reviews"
+msgstr ""
+
+#: header.php
+msgid "Location"
+msgstr ""
+
+#: header.php
+msgid "Book Direct"
+msgstr ""
+
+#: header.php
+msgid "Open navigation menu"
+msgstr ""
+
+#: header.php
+msgid "Mobile navigation"
+msgstr ""
+
+#: header.php
+msgid "Close navigation menu"
+msgstr ""
+
+#: header.php
+msgid "Book Direct — Best Rate ↗"
+msgstr ""
+
+#: header.php
+msgid "📞 Call"
+msgstr ""
+
+#: header.php
+msgid "💬 WhatsApp"
+msgstr ""
+
+#: home.php
+msgid "Travel Inspiration"
+msgstr ""
+
+#: home.php
+msgid "Stories from"
+msgstr ""
+
+#: home.php
+msgid "Luang Prabang"
+msgstr ""
+
+#: home.php
+msgid "Discoveries, guides, and moments from the heritage heart of Laos."
+msgstr ""
+
+#: home.php
+msgid "Blog introduction"
+msgstr ""
+
+#: home.php
+msgid "Featured story"
+msgstr ""
+
+#: home.php
+msgid "Read Full Story →"
+msgstr ""
+
+#: home.php
+msgid "Latest Stories"
+msgstr ""
+
+#: single.php
+msgid "Post header"
+msgstr ""
+
+#: single.php
+msgid "About the Author"
+msgstr ""
+
+#: single.php
+msgid "Previous Story"
+msgstr ""
+
+#: single.php
+msgid "Next Story"
+msgstr ""
+
+#: single.php
+msgid "Luang Prabang Awaits"
+msgstr ""
+
+#: single.php
+msgid "Stay With Us in Luang Prabang"
+msgstr ""
+
+#: single.php
+msgid "Twelve rooms, a heritage courtyard, and a team who know every corner of this ancient city."
+msgstr ""
+
+#: single.php
+msgid "Book Your Stay"
+msgstr ""
+
+#: template-parts/content.php
+msgid "Read →"
+msgstr ""
+
+#: template-parts/content-single.php
+msgid "Pages:"
+msgstr ""
+
+#: template-parts/content-single.php
+msgid "Tags:"
+msgstr ""
+
+#: template-parts/content-none.php
+msgid "Nothing Here"
+msgstr ""
+
+#: template-parts/content-none.php
+msgid "No Stories Found"
+msgstr ""
+
+#: sidebar.php
+msgid "Blog sidebar"
+msgstr ""
+
+#: sidebar.php
+msgid "Ready to Visit?"
+msgstr ""
+
+#: sidebar.php
+msgid "Twelve rooms, heritage courtyards, and the heart of Luang Prabang at your door."
+msgstr ""
+
+#: sidebar.php
+msgid "Book Direct — Best Rate ↗"
+msgstr ""
+
+#: footer.php
+msgid "Navigate"
+msgstr ""
+
+#: footer.php
+msgid "Main Site"
+msgstr ""
+
+#: footer.php
+msgid "All Stories"
+msgstr ""
+
+#: footer.php
+msgid "Contact"
+msgstr ""
+
+#: footer.php
+msgid "WhatsApp"
+msgstr ""
+
+#: footer.php
+msgid "indigohouse.la"
+msgstr ""
+
+#: footer.php
+msgid "Find Us"
+msgstr ""
+
+#: footer.php
+msgid "Indigo House"
+msgstr ""
+
+#: footer.php
+msgid "Luang Prabang"
+msgstr ""
+
+#: footer.php
+msgid "Laos PDR"
+msgstr ""
+
+#: footer.php
+msgid "Book Your Stay ↗"
+msgstr ""
+
+#: footer.php
+msgid "Indigo House, Luang Prabang. All rights reserved."
+msgstr ""
+
+#: footer.php
+msgid "Privacy"
+msgstr ""
+
+#: footer.php
+msgid "Terms"
+msgstr ""
+
+#: footer.php
+msgid "Legal navigation"
+msgstr ""
+
+#: comments.php
+msgid "One Comment on &#8220;%1$s&#8221;"
+msgstr ""
+
+#: comments.php
+msgid "%1$s Comment on &#8220;%2$s&#8221;"
+msgid_plural "%1$s Comments on &#8220;%2$s&#8221;"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php
+msgid "Comments navigation"
+msgstr ""
+
+#: comments.php
+msgid "Older comments"
+msgstr ""
+
+#: comments.php
+msgid "Newer comments"
+msgstr ""
+
+#: comments.php
+msgid "Comments are closed."
+msgstr ""
+
+#: comments.php
+msgid "Leave a Comment"
+msgstr ""
+
+#: comments.php
+msgid "Reply to %s"
+msgstr ""
+
+#: comments.php
+msgid "Cancel reply"
+msgstr ""
+
+#: comments.php
+msgid "Post Comment"
+msgstr ""
+
+#: comments.php
+msgid "Your comment is awaiting moderation."
+msgstr ""
+
+#: inc/template-tags.php
+#. translators: %d: number of minutes
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/template-tags.php
+msgid "Posts navigation"
+msgstr ""
+
+#: inc/customizer.php
+msgid "Indigo House Settings"
+msgstr ""
+
+#: inc/customizer.php
+msgid "Site URLs"
+msgstr ""
+
+#: inc/customizer.php
+msgid "Configure links used throughout the theme."
+msgstr ""
+
+#: inc/customizer.php
+msgid "Main Site URL"
+msgstr ""
+
+#: inc/customizer.php
+msgid "Booking Engine URL"
+msgstr ""
+
+#: inc/customizer.php
+msgid "Contact Details"
+msgstr ""
+
+#: inc/customizer.php
+msgid "Phone Number"
+msgstr ""
+
+#: inc/customizer.php
+msgid "Include country code, e.g. +8562012345678"
+msgstr ""
+
+#: inc/customizer.php
+msgid "WhatsApp Number"
+msgstr ""
+
+#: inc/customizer.php
+msgid "Digits only for wa.me link, e.g. 8562012345678"
+msgstr ""
+
+#: inc/customizer.php
+msgid "Social Links"
+msgstr ""
+
+#: inc/customizer.php
+msgid "Facebook URL"
+msgstr ""
+
+#: inc/customizer.php
+msgid "Instagram URL"
+msgstr ""
+
+#: inc/customizer.php
+msgid "YouTube URL"
+msgstr ""
+
+#: functions.php
+msgid "Primary Navigation"
+msgstr ""
+
+#: functions.php
+msgid "Footer Navigation"
+msgstr ""
+
+#: functions.php
+msgid "Main Sidebar"
+msgstr ""
+
+#: functions.php
+msgid "Widgets in the blog sidebar."
+msgstr ""
+
+#: searchform.php
+msgid "Search for:"
+msgstr ""
+
+#: searchform.php
+msgid "Search stories…"
+msgstr ""
+
+#: searchform.php
+msgid "Search"
+msgstr ""
+
+#: 404.php
+msgid "404 — Page Not Found"
+msgstr ""
+
+#: 404.php
+msgid "Lost in Luang Prabang?"
+msgstr ""
+
+#: 404.php
+msgid "Return to Journal"
+msgstr ""
+
+#: archive.php
+msgid "Post navigation"
+msgstr ""
+
+#: inc/enqueue.php
+msgid "Load More Stories"
+msgstr ""
+
+#: inc/enqueue.php
+msgid "Loading…"
+msgstr ""
+
+#: inc/enqueue.php
+msgid "— You've reached the beginning —"
+msgstr ""
+
+#: inc/enqueue.php
+msgid "New stories loaded."
+msgstr ""

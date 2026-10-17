@@ -1,0 +1,12 @@
+# Block direct browser access to internal-only PHP files.
+# send-contact.php and send-enquiry.php are the only files meant to be
+# requested directly (via fetch/POST from the site's own JS).
+<FilesMatch "^(config|mailer-helper)\.php$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

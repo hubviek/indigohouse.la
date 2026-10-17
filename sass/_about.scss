@@ -1,0 +1,108 @@
+// ── About ──
+// Split editorial layout: a heritage photo panel on one side (with the
+// stat set over it), article + numbered feature grid on the other.
+// No icons; the number counter replaces the icon boxes.
+.about { background: var(--parchment); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+// Photo panel — the stat sits over it in light type.
+.about-img-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 260px;
+  padding: 1.5rem;
+  border-radius: 4px;
+  overflow: hidden;
+  background: url('../assets/images/background-1.jpg') center / cover no-repeat;
+}
+
+.about-img-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(15, 33, 54, .12) 0%,
+    rgba(15, 33, 54, .74) 100%);
+}
+
+.about-stat {
+  position: relative;
+  z-index: 1;
+  background: none;
+  padding: 0;
+  padding-top: 1rem;
+  text-align: left;
+  border-radius: 0;
+  box-shadow: none;
+  border-top: 1px solid rgba(255, 255, 255, .3);
+}
+
+.stat-n {
+  font-family: var(--serif);
+  font-size: clamp(3.25rem, 7vw, 5rem);
+  font-weight: 300;
+  color: var(--aged-gold);
+  line-height: .95;
+  display: block;
+}
+
+.stat-l {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .75);
+  margin-top: .55rem;
+  display: block;
+}
+
+// ── Feature list — numbered, no icons ──
+.feat-list {
+  counter-reset: feat;
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-top: 1.75rem;
+}
+
+.feat-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--mist);
+  counter-increment: feat;
+
+  &:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+}
+
+.feat-row::before {
+  content: counter(feat, decimal-leading-zero);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  font-weight: 300;
+  color: var(--gold-ink);
+}
+
+.feat-title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.feat-text {
+  font-size: 0.875rem;
+  color: var(--smoke);
+  margin-top: .25rem;
+  line-height: 1.55;
+}

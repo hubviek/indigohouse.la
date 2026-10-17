@@ -1,0 +1,18 @@
+{
+  "name": "Indigo House — Boutique Heritage Hotel, Luang Prabang",
+  "short_name": "Indigo House",
+  "description": "Boutique heritage hotel on UNESCO World Heritage Sisavangvong Road, Luang Prabang, Laos.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#142b45",
+  "theme_color": "#142b45",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "assets/images/faviconlogo.png",
+      "sizes": "118x118",
+      "type": "image/png"
+    }
+  ]
+}

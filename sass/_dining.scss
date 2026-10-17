@@ -1,0 +1,93 @@
+// ── Dining ──
+.dining { background: var(--mist); }
+
+.dining-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  margin-top: 2.75rem;
+}
+
+// Image collage. Sizing classes (.di-full / .di-half) live on the
+// <picture> elements, which are the grid items, so grid-column and
+// aspect-ratio apply correctly.
+.dining-imgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .65rem;
+
+  picture {
+    display: block;
+    overflow: hidden;
+    border-radius: 3px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+}
+
+.di-full {
+  grid-column: 1 / -1;
+  aspect-ratio: 16/10;
+}
+
+.di-half { aspect-ratio: 1; }
+
+.dining-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 1.9rem;
+  justify-content: center;
+}
+
+.d-item-tag {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  margin-bottom: .4rem;
+}
+
+.d-item-title {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.25;
+  margin-bottom: .6rem;
+  color: var(--ink);
+}
+
+.d-item-body {
+  font-size: 1.0625rem;
+  color: var(--smoke);
+  font-weight: 300;
+  line-height: 1.85;
+}
+
+.d-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--aged-gold);
+  padding-bottom: 2px;
+  margin-top: .85rem;
+  transition: color var(--ease);
+
+  &:hover { color: var(--aged-gold); }
+}
+
+.d-divider {
+  border: none;
+  height: 1px;
+  background: rgba(20, 43, 69, .1);
+}

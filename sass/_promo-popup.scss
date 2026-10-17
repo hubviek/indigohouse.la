@@ -1,0 +1,179 @@
+// ═══════════════════════════════════════════
+// PROMO POPUP — "Book Direct & Save" modal
+// ═══════════════════════════════════════════
+
+@use 'variables' as *;
+
+.promo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 600; // above lightbox (550), lang dropdown (500), drawer (310), nav (300)
+  background: rgba(5, 10, 28, .78);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+
+  &.open {
+    opacity: 1;
+    pointer-events: all;
+
+    .promo-modal { transform: translateY(0) scale(1); opacity: 1; }
+  }
+}
+
+.promo-modal {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  max-height: calc(100vh - 2.5rem);
+  overflow-y: auto;
+  background: var(--white);
+  border-radius: 8px;
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  transform: translateY(14px) scale(.97);
+  opacity: 0;
+  transition: transform .4s var(--ease), opacity .35s ease;
+}
+
+.promo-close {
+  position: absolute;
+  top: .85rem;
+  right: .85rem;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mist);
+  border: 1px solid rgba(0, 0, 0, .06);
+  border-radius: 50%;
+  color: var(--smoke);
+  cursor: pointer;
+  transition: background var(--ease), color var(--ease), border-color var(--ease);
+
+  &:hover {
+    background: var(--gold-wash);
+    color: var(--ink);
+    border-color: rgba(181, 154, 105, .35);
+  }
+}
+
+.promo-title {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3.6vw, 1.75rem);
+  font-weight: 600;
+  color: var(--aged-gold);
+  line-height: 1.2;
+  margin-bottom: .85rem;
+}
+
+.promo-sub {
+  font-size: 1.0625rem;
+  color: var(--smoke);
+  font-weight: 300;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+.promo-code-inline {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: .04em;
+  background: var(--gold-wash);
+  padding: .1rem .4rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.promo-meta {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  background: var(--mist);
+  border-radius: 4px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.promo-meta-row {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  font-size: 1.0625rem;
+  color: var(--text-body);
+  line-height: 1.5;
+
+  svg { flex-shrink: 0; margin-top: .15rem; color: var(--aged-gold); }
+
+  strong { font-weight: 600; color: var(--ink); }
+}
+
+.promo-benefits {
+  margin-bottom: 1.75rem;
+}
+
+.promo-benefits-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--smoke);
+  margin-bottom: .75rem;
+}
+
+.promo-benefits-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  text-align: left;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: .55rem;
+    font-size: 1.0625rem;
+    color: var(--text-body);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  svg {
+    flex-shrink: 0;
+    margin-top: .15rem;
+    width: 17px;
+    height: 17px;
+    color: var(--aged-gold);
+    background: var(--gold-wash);
+    border-radius: 50%;
+    padding: 2px;
+    box-sizing: border-box;
+  }
+}
+
+.promo-cta {
+  @include btn-gold;
+  width: 100%;
+  min-height: 52px;
+  letter-spacing: .1em;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(181, 154, 105, .35);
+  }
+}
+
+@media (min-width: 640px) {
+  .promo-modal {
+    padding: 3rem 2.75rem 2.5rem;
+  }
+}

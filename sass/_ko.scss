@@ -1,0 +1,9 @@
+// ── Korean language font overrides ──
+// Applied via <html lang="ko"> on index-ko.html
+// Noto Serif KR → display/heading text  |  Noto Sans KR → body text
+
+html[lang="ko"] {
+  --sans:   'Noto Sans KR', 'Instrument Sans', system-ui, sans-serif;
+  --serif:  'Noto Serif KR', 'Playfair Display', Georgia, serif;
+  --italic: 'Noto Serif KR', 'Cormorant', Georgia, serif;
+}

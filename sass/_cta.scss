@@ -1,0 +1,88 @@
+@use 'variables' as *;
+
+// ── CTA Band ──
+.cta-band {
+  background: var(--ink);
+  padding: 5rem 1.25rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 80% 70% at 50% 0%,
+      rgba(181, 154, 105, .1) 0%,
+      transparent 65%
+    );
+    pointer-events: none;
+  }
+}
+
+.cta-eyebrow {
+  font-family: var(--italic);
+  font-size: 1.125rem;
+  color: var(--aged-gold);
+  display: block;
+  margin-bottom: 1.1rem;
+  position: relative;
+  opacity: .8;
+}
+
+.cta-title {
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  text-wrap: balance;
+  position: relative;
+
+  em {
+    font-style: italic;
+    color: var(--aged-gold);
+  }
+}
+
+.cta-sub {
+  font-family: var(--italic);
+  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+  position: relative;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+}
+
+.cta-btn {
+  @include btn-gold;
+  min-height: 54px;
+  padding: 1rem 2.4rem;
+  letter-spacing: .1em;
+  white-space: normal; // long labels wrap instead of overflowing on small screens
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(181, 154, 105, .35);
+  }
+}
+
+.cta-note {
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.62);
+  font-weight: 300;
+  letter-spacing: .06em;
+}
