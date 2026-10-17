@@ -1,0 +1,11 @@
+---
+# cPanel Git deployment: copies only the live-site files into public_html.
+# Source-only files (sass/, blog/ theme, package*.json, *.md) are not deployed.
+# mail/config.php is not in git, so the copy on the server is never overwritten.
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp *.html $DEPLOYPATH
+    - /bin/cp robots.txt sitemap.xml site.webmanifest $DEPLOYPATH
+    - /bin/cp -R css js assets mail $DEPLOYPATH
