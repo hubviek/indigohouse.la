@@ -1,18 +1,18 @@
-# Copyright (C) 2024 Indigo House
+# Copyright (C) 2026 Indigo House
 # This file is distributed under the same license as the Indigo House Blog package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Indigo House Blog 1.0.0\n"
+"Project-Id-Version: Indigo House Blog 2.0.0\n"
 "Report-Msgid-Bugs-To: https://indigohouse.la\n"
-"POT-Creation-Date: 2024-01-01 00:00:00+00:00\n"
+"POT-Creation-Date: 2026-12-15 00:00:00+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2024-01-01 00:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Indigo House <info@indigohouse.la>\n"
 "Language-Team: Indigo House\n"
 "Language: en_US\n"
-"X-Generator: WP-CLI 2.x\n"
+"X-Generator: xgettext\n"
 "X-Domain: indigohouse-blog\n"
 
 #. Theme Name of the theme
@@ -28,402 +28,819 @@ msgid "Indigo House"
 msgstr ""
 
 #. Description of the theme
-msgid "Minimal luxury blog theme for Indigo House, Luang Prabang. Indigo & aged-gold heritage aesthetic."
+msgid "Indigo House Journal — image-led travel journal theme for Indigo House, Luang Prabang. Navy and gold, Playfair Display headings, Jost body text."
 msgstr ""
 
-#: header.php
-msgid "Skip to content"
+#: 404.php:14
+msgid "404 — Page Not Found"
 msgstr ""
 
-#: header.php
-msgid "Primary navigation"
+#: 404.php:15
+msgid "Lost in Luang Prabang?"
 msgstr ""
 
-#: header.php
-msgid "Home"
+#: 404.php:16
+msgid "The story you're looking for has wandered off. Perhaps it's exploring the Mekong. Try searching, or head back to the journal."
 msgstr ""
 
-#: header.php
-msgid "Rooms"
+#: 404.php:23
+msgid "Return to Journal"
 msgstr ""
 
-#: header.php
-msgid "Dining"
-msgstr ""
-
-#: header.php
-msgid "Packages"
-msgstr ""
-
-#: header.php
-msgid "Journal"
-msgstr ""
-
-#: header.php
-msgid "Reviews"
-msgstr ""
-
-#: header.php
-msgid "Location"
-msgstr ""
-
-#: header.php
-msgid "Book Direct"
-msgstr ""
-
-#: header.php
-msgid "Open navigation menu"
-msgstr ""
-
-#: header.php
-msgid "Mobile navigation"
-msgstr ""
-
-#: header.php
-msgid "Close navigation menu"
-msgstr ""
-
-#: header.php
-msgid "Book Direct — Best Rate ↗"
-msgstr ""
-
-#: header.php
-msgid "📞 Call"
-msgstr ""
-
-#: header.php
-msgid "💬 WhatsApp"
-msgstr ""
-
-#: home.php
-msgid "Travel Inspiration"
-msgstr ""
-
-#: home.php
-msgid "Stories from"
-msgstr ""
-
-#: home.php
-msgid "Luang Prabang"
-msgstr ""
-
-#: home.php
-msgid "Discoveries, guides, and moments from the heritage heart of Laos."
-msgstr ""
-
-#: home.php
-msgid "Blog introduction"
-msgstr ""
-
-#: home.php
-msgid "Featured story"
-msgstr ""
-
-#: home.php
-msgid "Read Full Story →"
-msgstr ""
-
-#: home.php
-msgid "Latest Stories"
-msgstr ""
-
-#: single.php
-msgid "Post header"
-msgstr ""
-
-#: single.php
-msgid "About the Author"
-msgstr ""
-
-#: single.php
-msgid "Previous Story"
-msgstr ""
-
-#: single.php
-msgid "Next Story"
-msgstr ""
-
-#: single.php
-msgid "Luang Prabang Awaits"
-msgstr ""
-
-#: single.php
-msgid "Stay With Us in Luang Prabang"
-msgstr ""
-
-#: single.php
-msgid "Twelve rooms, a heritage courtyard, and a team who know every corner of this ancient city."
-msgstr ""
-
-#: single.php
-msgid "Book Your Stay"
-msgstr ""
-
-#: template-parts/content.php
-msgid "Read →"
-msgstr ""
-
-#: template-parts/content-single.php
-msgid "Pages:"
-msgstr ""
-
-#: template-parts/content-single.php
-msgid "Tags:"
-msgstr ""
-
-#: template-parts/content-none.php
-msgid "Nothing Here"
-msgstr ""
-
-#: template-parts/content-none.php
-msgid "No Stories Found"
-msgstr ""
-
-#: sidebar.php
-msgid "Blog sidebar"
-msgstr ""
-
-#: sidebar.php
-msgid "Ready to Visit?"
-msgstr ""
-
-#: sidebar.php
-msgid "Twelve rooms, heritage courtyards, and the heart of Luang Prabang at your door."
-msgstr ""
-
-#: sidebar.php
-msgid "Book Direct — Best Rate ↗"
-msgstr ""
-
-#: footer.php
-msgid "Navigate"
-msgstr ""
-
-#: footer.php
-msgid "Main Site"
-msgstr ""
-
-#: footer.php
-msgid "All Stories"
-msgstr ""
-
-#: footer.php
-msgid "Contact"
-msgstr ""
-
-#: footer.php
-msgid "WhatsApp"
-msgstr ""
-
-#: footer.php
-msgid "indigohouse.la"
-msgstr ""
-
-#: footer.php
-msgid "Find Us"
-msgstr ""
-
-#: footer.php
-msgid "Indigo House"
-msgstr ""
-
-#: footer.php
-msgid "Luang Prabang"
-msgstr ""
-
-#: footer.php
-msgid "Laos PDR"
-msgstr ""
-
-#: footer.php
-msgid "Book Your Stay ↗"
-msgstr ""
-
-#: footer.php
-msgid "Indigo House, Luang Prabang. All rights reserved."
-msgstr ""
-
-#: footer.php
-msgid "Privacy"
-msgstr ""
-
-#: footer.php
-msgid "Terms"
-msgstr ""
-
-#: footer.php
-msgid "Legal navigation"
-msgstr ""
-
-#: comments.php
+#. translators: %1$s: post title
+#: comments.php:23
+#, php-format
 msgid "One Comment on &#8220;%1$s&#8221;"
 msgstr ""
 
-#: comments.php
+#. translators: %1$s: number of comments, %2$s: post title
+#: comments.php:29
+#, php-format
+msgctxt "comments title"
 msgid "%1$s Comment on &#8220;%2$s&#8221;"
 msgid_plural "%1$s Comments on &#8220;%2$s&#8221;"
 msgstr[0] ""
 msgstr[1] ""
 
-#: comments.php
+#: comments.php:51
 msgid "Comments navigation"
 msgstr ""
 
-#: comments.php
+#: comments.php:54
 msgid "Older comments"
 msgstr ""
 
-#: comments.php
+#: comments.php:55
 msgid "Newer comments"
 msgstr ""
 
-#: comments.php
+#: comments.php:66
 msgid "Comments are closed."
 msgstr ""
 
-#: comments.php
-msgid "Leave a Comment"
+#: comments.php:72
+msgid "Leave a comment or ask a question"
 msgstr ""
 
-#: comments.php
+#: comments.php:75
+#, php-format
 msgid "Reply to %s"
 msgstr ""
 
-#: comments.php
+#: comments.php:76
 msgid "Cancel reply"
 msgstr ""
 
-#: comments.php
+#: comments.php:77
 msgid "Post Comment"
 msgstr ""
 
-#: comments.php
+#: comments.php:113
 msgid "Your comment is awaiting moderation."
 msgstr ""
 
-#: inc/template-tags.php
+#: footer.php:23
+msgid "Travel stories from the heart of Luang Prabang, by the team at Indigo House."
+msgstr ""
+
+#: footer.php:28 inc/journal.php:193
+msgid "Facebook"
+msgstr ""
+
+#: footer.php:32
+msgid "Instagram"
+msgstr ""
+
+#: footer.php:36
+msgid "YouTube"
+msgstr ""
+
+#: footer.php:43
+msgid "Navigate"
+msgstr ""
+
+#: footer.php:53
+msgid "Journal"
+msgstr ""
+
+#: footer.php:54
+msgid "Main Site"
+msgstr ""
+
+#: footer.php:55
+msgid "All Stories"
+msgstr ""
+
+#: footer.php:56
+msgid "Book Direct"
+msgstr ""
+
+#: footer.php:63
+msgid "Contact"
+msgstr ""
+
+#: footer.php:71 inc/journal.php:197
+msgid "WhatsApp"
+msgstr ""
+
+#: footer.php:73
+msgid "indigohouse.la"
+msgstr ""
+
+#: footer.php:79
+msgid "Find Us"
+msgstr ""
+
+#: footer.php:82
+msgid "Luang Prabang"
+msgstr ""
+
+#: footer.php:83
+msgid "Laos PDR"
+msgstr ""
+
+#: footer.php:89 header.php:91 header.php:154 sidebar.php:23
+#: template-parts/stay-with-us.php:53
+msgid "Book direct"
+msgstr ""
+
+#: footer.php:101
+msgid "Indigo House, Luang Prabang. All rights reserved."
+msgstr ""
+
+#: footer.php:103
+msgid "Legal navigation"
+msgstr ""
+
+#: footer.php:104
+msgid "Privacy"
+msgstr ""
+
+#: footer.php:105
+msgid "Terms"
+msgstr ""
+
+#: functions.php:56
+msgid "Primary Navigation"
+msgstr ""
+
+#: functions.php:57
+msgid "Footer Navigation"
+msgstr ""
+
+#: functions.php:67
+msgid "Main Sidebar"
+msgstr ""
+
+#: functions.php:69
+msgid "Widgets in the blog sidebar."
+msgstr ""
+
+#: header.php:20
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:44 header.php:128 template-parts/category-filter.php:38
+msgid "All stories"
+msgstr ""
+
+#: header.php:48 template-parts/stay-with-us.php:20
+msgid "Hello Indigo House, I have a question about staying with you."
+msgstr ""
+
+#: header.php:66
+msgid "Story categories"
+msgstr ""
+
+#: header.php:92 header.php:155 template-parts/share-links.php:22
+#: template-parts/stay-with-us.php:54 template-parts/stay-with-us.php:62
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: header.php:97
+msgid "Open menu"
+msgstr ""
+
+#: header.php:115
+msgid "Mobile menu"
+msgstr ""
+
+#: header.php:123
+msgid "Close menu"
+msgstr ""
+
+#: header.php:145
+msgid "Hotel website"
+msgstr ""
+
+#: header.php:161
+msgid "Call"
+msgstr ""
+
+#: header.php:164 template-parts/stay-with-us.php:61
+msgid "Ask on WhatsApp"
+msgstr ""
+
+#: home.php:58 inc/template-tags.php:83
+msgid "Indigo House Journal"
+msgstr ""
+
+#: home.php:64
+msgid "Featured story"
+msgstr ""
+
+#: home.php:80 inc/customizer.php:155 template-parts/weekly-tip.php:17
+msgid "Read the guide"
+msgstr ""
+
+#: home.php:100
+msgid "Latest stories"
+msgstr ""
+
+#: home.php:101
+msgid "A new story every week, and seasonal guides before each festival."
+msgstr ""
+
+#: inc/admin-tools.php:23 inc/admin-tools.php:24 inc/admin-tools.php:252
+msgid "Journal setup"
+msgstr ""
+
+#: inc/admin-tools.php:133
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: inc/admin-tools.php:253
+msgid "One-time setup steps for the Indigo House Journal. Back up the site before running them on the live site."
+msgstr ""
+
+#: inc/admin-tools.php:259
+msgid "Site title and tagline updated."
+msgstr ""
+
+#. translators: %d: number of categories created
+#: inc/admin-tools.php:262
+#, php-format
+msgid "Categories ready (%d new)."
+msgstr ""
+
+#. translators: %d: number of posts changed
+#: inc/admin-tools.php:265
+#, php-format
+msgid "Headings fixed in %d posts. Each post has a revision you can restore."
+msgstr ""
+
+#: inc/admin-tools.php:272
+msgid "1. Categories and header menu"
+msgstr ""
+
+#: inc/admin-tools.php:285
+msgid "Also create a \"Journal categories\" menu and use it as the header menu (replaces the current header menu)."
+msgstr ""
+
+#: inc/admin-tools.php:286
+msgid "Create categories"
+msgstr ""
+
+#: inc/admin-tools.php:288
+msgid "Then move each post into its category under Posts → All Posts (Quick Edit)."
+msgstr ""
+
+#: inc/admin-tools.php:291
+msgid "2. Site title and tagline"
+msgstr ""
+
+#. translators: 1: current title, 2: current tagline
+#: inc/admin-tools.php:295
+#, php-format
+msgid "Now: \"%1$s\" — \"%2$s\""
+msgstr ""
+
+#. translators: 1: new title, 2: new tagline
+#: inc/admin-tools.php:300
+#, php-format
+msgid "New: \"%1$s\" — \"%2$s\""
+msgstr ""
+
+#: inc/admin-tools.php:306
+msgid "Update title and tagline"
+msgstr ""
+
+#: inc/admin-tools.php:310
+msgid "3. Turn bold section titles into headings"
+msgstr ""
+
+#: inc/admin-tools.php:311
+msgid "Finds paragraphs that contain only bold text (up to 120 characters, not ending in a full stop) and turns them into H2 headings."
+msgstr ""
+
+#: inc/admin-tools.php:314
+msgid "Preview changes"
+msgstr ""
+
+#: inc/admin-tools.php:318
+msgid "Nothing to change: no bold-only paragraphs found."
+msgstr ""
+
+#: inc/admin-tools.php:321
+msgid "Post"
+msgstr ""
+
+#: inc/admin-tools.php:321
+msgid "Will become H2"
+msgstr ""
+
+#: inc/admin-tools.php:334
+msgid "Apply to these posts"
+msgstr ""
+
+#: inc/admin-tools.php:340
+msgid "4. Newsletter signups"
+msgstr ""
+
+#: inc/admin-tools.php:346
+msgid "No signups yet."
+msgstr ""
+
+#. translators: %s: recipient email
+#: inc/admin-tools.php:351
+#, php-format
+msgid "Each signup is also emailed to %s. \"Email sent: no\" means the email failed — check your mail (SMTP) settings."
+msgstr ""
+
+#: inc/admin-tools.php:354
+msgid "All addresses, ready to copy into your mailing list:"
+msgstr ""
+
+#: inc/admin-tools.php:358
+msgid "Email"
+msgstr ""
+
+#: inc/admin-tools.php:359
+msgid "Date"
+msgstr ""
+
+#: inc/admin-tools.php:360
+msgid "Email sent"
+msgstr ""
+
+#: inc/admin-tools.php:367
+msgid "no"
+msgstr ""
+
+#: inc/admin-tools.php:367
+msgid "yes"
+msgstr ""
+
+#: inc/customizer.php:18
+msgid "Indigo House Settings"
+msgstr ""
+
+#: inc/customizer.php:26
+msgid "Site URLs"
+msgstr ""
+
+#: inc/customizer.php:28
+msgid "Configure links used throughout the theme."
+msgstr ""
+
+#: inc/customizer.php:38
+msgid "Main Site URL"
+msgstr ""
+
+#: inc/customizer.php:50
+msgid "Booking Engine URL"
+msgstr ""
+
+#: inc/customizer.php:59
+msgid "Contact Details"
+msgstr ""
+
+#: inc/customizer.php:69
+msgid "Phone Number"
+msgstr ""
+
+#: inc/customizer.php:70
+msgid "Include country code, e.g. +8562012345678"
+msgstr ""
+
+#: inc/customizer.php:81
+msgid "WhatsApp Number"
+msgstr ""
+
+#: inc/customizer.php:82
+msgid "Digits only for wa.me link, e.g. 8562012345678"
+msgstr ""
+
+#: inc/customizer.php:91
+msgid "Social Links"
+msgstr ""
+
+#: inc/customizer.php:96
+msgid "Facebook URL"
+msgstr ""
+
+#: inc/customizer.php:97
+msgid "Instagram URL"
+msgstr ""
+
+#: inc/customizer.php:98
+msgid "YouTube URL"
+msgstr ""
+
+#: inc/customizer.php:117 inc/customizer.php:123
+#: template-parts/weekly-tip.php:15
+msgid "This week's tip"
+msgstr ""
+
+#: inc/customizer.php:119
+msgid "A short tip shown on the home page. Change it each week. Leave the tip text empty to hide the box."
+msgstr ""
+
+#: inc/customizer.php:127
+msgid "Heading"
+msgstr ""
+
+#: inc/customizer.php:137
+msgid "Tip text"
+msgstr ""
+
+#: inc/customizer.php:138
+msgid "One to three sentences."
+msgstr ""
+
+#: inc/customizer.php:148
+msgid "Link (optional)"
+msgstr ""
+
+#: inc/customizer.php:149
+msgid "For example, the guide this tip comes from."
+msgstr ""
+
+#: inc/customizer.php:159
+msgid "Link text"
+msgstr ""
+
+#: inc/customizer.php:168 template-parts/stay-with-us.php:33
+msgid "Stay with us"
+msgstr ""
+
+#: inc/customizer.php:170
+msgid "The room photo used in the \"Stay with us\" box on the home page and at the end of each post."
+msgstr ""
+
+#: inc/customizer.php:178
+msgid "Room photo (Deluxe Double)"
+msgstr ""
+
+#: inc/customizer.php:183 template-parts/stay-with-us.php:14
+msgid "Deluxe Double Room with balcony, Indigo House Luang Prabang"
+msgstr ""
+
+#: inc/customizer.php:187
+msgid "Photo description (alt text)"
+msgstr ""
+
+#: inc/customizer.php:188
+msgid "Describe the photo for people who cannot see it."
+msgstr ""
+
+#: inc/customizer.php:197
+msgid "Gallery strip"
+msgstr ""
+
+#: inc/customizer.php:199
+msgid "Four photos shown above the footer on the home page. Square or landscape photos work best."
+msgstr ""
+
+#. translators: %d: photo number
+#: inc/customizer.php:209
+#, php-format
+msgid "Photo %d"
+msgstr ""
+
+#. translators: %d: photo number
+#: inc/customizer.php:219
+#, php-format
+msgid "Photo %d description (alt text)"
+msgstr ""
+
+#: inc/customizer.php:229
+msgid "Newsletter"
+msgstr ""
+
+#: inc/customizer.php:231
+msgid "Each signup is emailed to this address and also listed under Tools → Journal setup."
+msgstr ""
+
+#: inc/customizer.php:239
+msgid "Send signups to"
+msgstr ""
+
+#: inc/customizer.php:253
+msgid "Indigo House exterior on Sisavangvong Road, Luang Prabang"
+msgstr ""
+
+#: inc/customizer.php:257
+msgid "Deluxe Double Room at Indigo House, Luang Prabang"
+msgstr ""
+
+#: inc/customizer.php:261
+msgid "Indigo Café, Luang Prabang"
+msgstr ""
+
+#: inc/customizer.php:265
+msgid "Freshly baked pastries at Indigo Café, Luang Prabang"
+msgstr ""
+
+#: inc/enqueue.php:59
+msgid "Load more stories"
+msgstr ""
+
+#: inc/enqueue.php:60
+msgid "Loading…"
+msgstr ""
+
+#: inc/enqueue.php:61
+msgid "— You've reached the beginning —"
+msgstr ""
+
+#: inc/enqueue.php:62
+msgid "New stories loaded."
+msgstr ""
+
+#: inc/enqueue.php:63
+msgid "Showing all stories."
+msgstr ""
+
+#. translators: %s: category name
+#: inc/enqueue.php:65
+#, php-format
+msgid "Showing 1 story in %s."
+msgstr ""
+
+#. translators: 1: number of stories, 2: category name
+#: inc/enqueue.php:67
+#, php-format
+msgid "Showing %1$s stories in %2$s."
+msgstr ""
+
+#. translators: %s: category name
+#: inc/enqueue.php:69
+#, php-format
+msgid "No %s stories on this page yet."
+msgstr ""
+
+#. translators: %s: category name
+#: inc/enqueue.php:71
+#, php-format
+msgid "See all %s stories"
+msgstr ""
+
+#: inc/enqueue.php:72
+msgid "Link copied"
+msgstr ""
+
+#: inc/journal.php:26
+msgid "Things to do"
+msgstr ""
+
+#: inc/journal.php:27
+msgid "Food & coffee"
+msgstr ""
+
+#: inc/journal.php:28
+msgid "Culture"
+msgstr ""
+
+#: inc/journal.php:29
+msgid "Travel tips"
+msgstr ""
+
+#: inc/journal.php:30
+msgid "Hotel news"
+msgstr ""
+
+#. translators: %s: subscriber email address
+#: inc/journal.php:258
+#, php-format
+msgid "New newsletter signup: %s"
+msgstr ""
+
+#. translators: 1: email, 2: page URL, 3: date
+#: inc/journal.php:261
+#, php-format
+msgid ""
+"Someone joined the monthly Luang Prabang letter.\n"
+"\n"
+"Email: %1$s\n"
+"Signed up on: %2$s\n"
+"Date: %3$s\n"
+"\n"
+"All signups are also listed in WordPress under Tools > Journal setup."
+msgstr ""
+
 #. translators: %d: number of minutes
+#: inc/template-tags.php:24
+#, php-format
 msgid "%d min read"
 msgid_plural "%d min read"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/template-tags.php
+#: inc/template-tags.php:119
+msgid "Newer"
+msgstr ""
+
+#: inc/template-tags.php:120
+msgid "Older"
+msgstr ""
+
+#: inc/template-tags.php:121 inc/template-tags.php:122
 msgid "Posts navigation"
 msgstr ""
 
-#: inc/customizer.php
-msgid "Indigo House Settings"
+#: page.php:27 template-parts/content-single.php:27
+msgid "Pages:"
 msgstr ""
 
-#: inc/customizer.php
-msgid "Site URLs"
+#. translators: %s: search term
+#: search.php:17
+#, php-format
+msgid "Results for %s"
 msgstr ""
 
-#: inc/customizer.php
-msgid "Configure links used throughout the theme."
+#: search.php:23
+msgid "No stories matched your search. Try different keywords."
 msgstr ""
 
-#: inc/customizer.php
-msgid "Main Site URL"
-msgstr ""
-
-#: inc/customizer.php
-msgid "Booking Engine URL"
-msgstr ""
-
-#: inc/customizer.php
-msgid "Contact Details"
-msgstr ""
-
-#: inc/customizer.php
-msgid "Phone Number"
-msgstr ""
-
-#: inc/customizer.php
-msgid "Include country code, e.g. +8562012345678"
-msgstr ""
-
-#: inc/customizer.php
-msgid "WhatsApp Number"
-msgstr ""
-
-#: inc/customizer.php
-msgid "Digits only for wa.me link, e.g. 8562012345678"
-msgstr ""
-
-#: inc/customizer.php
-msgid "Social Links"
-msgstr ""
-
-#: inc/customizer.php
-msgid "Facebook URL"
-msgstr ""
-
-#: inc/customizer.php
-msgid "Instagram URL"
-msgstr ""
-
-#: inc/customizer.php
-msgid "YouTube URL"
-msgstr ""
-
-#: functions.php
-msgid "Primary Navigation"
-msgstr ""
-
-#: functions.php
-msgid "Footer Navigation"
-msgstr ""
-
-#: functions.php
-msgid "Main Sidebar"
-msgstr ""
-
-#: functions.php
-msgid "Widgets in the blog sidebar."
-msgstr ""
-
-#: searchform.php
+#: searchform.php:11
 msgid "Search for:"
 msgstr ""
 
-#: searchform.php
+#: searchform.php:14
 msgid "Search stories…"
 msgstr ""
 
-#: searchform.php
+#: searchform.php:20
 msgid "Search"
 msgstr ""
 
-#: 404.php
-msgid "404 — Page Not Found"
+#: sidebar.php:9
+msgid "Blog sidebar"
 msgstr ""
 
-#: 404.php
-msgid "Lost in Luang Prabang?"
+#: sidebar.php:17
+msgid "Ready to Visit?"
 msgstr ""
 
-#: 404.php
-msgid "Return to Journal"
+#: sidebar.php:18
+msgid "Twelve rooms inside the UNESCO heritage zone. Our direct rate is never higher than a third party's."
 msgstr ""
 
-#: archive.php
+#: single.php:15
+msgid "Post header"
+msgstr ""
+
+#: single.php:47
+msgid "About the Author"
+msgstr ""
+
+#: single.php:57
 msgid "Post navigation"
 msgstr ""
 
-#: inc/enqueue.php
-msgid "Load More Stories"
+#: single.php:63
+msgid "Previous Story"
 msgstr ""
 
-#: inc/enqueue.php
-msgid "Loading…"
+#: single.php:72
+msgid "Next Story"
 msgstr ""
 
-#: inc/enqueue.php
-msgid "— You've reached the beginning —"
+#: template-parts/category-filter.php:36
+msgid "Filter stories by category"
 msgstr ""
 
-#: inc/enqueue.php
-msgid "New stories loaded."
+#: template-parts/content-none.php:10
+msgid "Nothing Here"
+msgstr ""
+
+#: template-parts/content-none.php:11
+msgid "No Stories Found"
+msgstr ""
+
+#: template-parts/content-none.php:13
+msgid "It seems we haven't published anything here yet — or your search returned no results. Try exploring with a search."
+msgstr ""
+
+#: template-parts/content-single.php:27
+msgid "Page navigation"
+msgstr ""
+
+#: template-parts/content-single.php:42
+msgid "Tags:"
+msgstr ""
+
+#: template-parts/featured-hero.php:30
+msgid "Read Full Story →"
+msgstr ""
+
+#: template-parts/gallery-strip.php:26
+msgid "Life at Indigo House"
+msgstr ""
+
+#: template-parts/gallery-strip.php:35
+msgid "See more photos of Indigo House"
+msgstr ""
+
+#: template-parts/newsletter.php:11
+msgid "Thank you. You are on the list for our next letter."
+msgstr ""
+
+#: template-parts/newsletter.php:12
+msgid "Please check your email address and try again."
+msgstr ""
+
+#: template-parts/newsletter.php:13
+msgid "Sorry, something went wrong. Please try again later, or message us on WhatsApp."
+msgstr ""
+
+#: template-parts/newsletter.php:20
+msgid "Get our monthly Luang Prabang letter"
+msgstr ""
+
+#: template-parts/newsletter.php:21
+msgid "One email a month with our newest guides, festival dates and seasonal tips from the team at Indigo House."
+msgstr ""
+
+#: template-parts/newsletter.php:27
+msgid "Your email address"
+msgstr ""
+
+#: template-parts/newsletter.php:36
+msgid "you@example.com"
+msgstr ""
+
+#: template-parts/newsletter.php:38
+msgid "Sign up"
+msgstr ""
+
+#: template-parts/newsletter.php:43
+msgid "Leave this field empty"
+msgstr ""
+
+#: template-parts/newsletter.php:48
+msgid "We only use your email to send the letter. Unsubscribe any time."
+msgstr ""
+
+#: template-parts/newsletter.php:49
+msgid "Privacy policy"
+msgstr ""
+
+#: template-parts/posts-grid.php:23
+msgid "Stories"
+msgstr ""
+
+#. translators: %s: category name
+#: template-parts/related-posts.php:22
+#, php-format
+msgid "More from %s"
+msgstr ""
+
+#: template-parts/related-posts.php:24
+msgid "Keep reading"
+msgstr ""
+
+#: template-parts/share-links.php:13
+msgid "Share this story"
+msgstr ""
+
+#: template-parts/share-links.php:28
+msgid "Copy link"
+msgstr ""
+
+#. translators: %s: post title
+#: template-parts/stay-with-us.php:19
+#, php-format
+msgid "Hello Indigo House, I just read \"%s\" on your journal and have a question about staying with you."
+msgstr ""
+
+#: template-parts/stay-with-us.php:35
+msgid "A balcony over the Night Market"
+msgstr ""
+
+#: template-parts/stay-with-us.php:40
+msgid "Our Deluxe Double Room has a private balcony over the Night Market, minutes on foot from the temples and the morning alms."
+msgstr ""
+
+#: template-parts/stay-with-us.php:42
+msgid "Indigo House is a 12-room heritage hotel inside the UNESCO World Heritage zone. Our Deluxe Double Room has a private balcony over the Night Market, and every room is step-free with our new elevator."
+msgstr ""
+
+#: template-parts/stay-with-us.php:46
+msgid "Book with us directly: our direct rate is never higher than a third party's."
+msgstr ""
+
+#: template-parts/weekly-tip.php:25
+msgid "Read more"
 msgstr ""
