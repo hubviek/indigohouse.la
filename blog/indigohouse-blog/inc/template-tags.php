@@ -76,15 +76,22 @@ function indigo_category_eyebrow( int $post_id = 0 ): string {
  * @param string $wrap_class CSS class on the wrapper.
  * @param bool   $lazy       Whether to lazy load (false = fetchpriority high).
  */
-function indigo_post_thumbnail( string $size = 'indigo-card', string $wrap_class = 'post-card-image', bool $lazy = true ): void {
+function indigo_post_thumbnail( string $size = 'indigo-card', string $wrap_class = 'post-card-image', bool $lazy = true, string $sizes = '' ): void {
 	if ( ! has_post_thumbnail() ) {
-		echo '<div class="' . esc_attr( $wrap_class ) . ' post-card-no-image"><span class="placeholder-icon">◈</span></div>';
+		// Branded placeholder until the post gets a featured image.
+		echo '<div class="' . esc_attr( $wrap_class ) . ' post-card-no-image" aria-hidden="true"><span class="placeholder-mark">'
+			. esc_html__( 'Indigo House Journal', 'indigohouse-blog' ) . '</span></div>';
 		return;
 	}
 
 	$attr = array(
-		'class' => 'post-thumb-img',
+		'class'    => 'post-thumb-img',
+		'alt'      => indigo_thumbnail_alt(),
+		'decoding' => 'async',
 	);
+	if ( '' !== $sizes ) {
+		$attr['sizes'] = $sizes;
+	}
 
 	if ( $lazy ) {
 		$attr['loading'] = 'lazy';
@@ -119,11 +126,13 @@ function indigo_posts_pagination(): void {
 
 /**
  * Related posts for the current single post.
- * Prefers same-category posts, falls back to recent posts to fill the quota.
+ * Same-category posts first; recent posts only fill any gap so there are
+ * always $limit cards while a category is still small.
  */
 function indigo_related_posts( int $limit = 3 ): WP_Query {
 	$post_id = get_the_ID();
-	$cat_ids = wp_list_pluck( get_the_category( $post_id ), 'term_id' );
+	$cats    = get_the_category( $post_id );
+	$cat_ids = $cats ? array( (int) $cats[0]->term_id ) : array();
 
 	$args = array(
 		'posts_per_page'      => $limit,

@@ -25,7 +25,7 @@ function indigo_blog_enqueue() {
 	/* Google Fonts */
 	wp_enqueue_style(
 		'indigo-blog-fonts',
-		'https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;1,300&family=Instrument+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&display=swap',
+		'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap',
 		array(),
 		null
 	);
@@ -56,10 +56,20 @@ function indigo_blog_enqueue() {
 	wp_localize_script( 'indigo-blog-main', 'indigoBlog', array(
 		'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 		'i18n'    => array(
-			'loadMore'    => esc_html__( 'Load More Stories', 'indigohouse-blog' ),
+			'loadMore'    => esc_html__( 'Load more stories', 'indigohouse-blog' ),
 			'loading'     => esc_html__( 'Loading…', 'indigohouse-blog' ),
 			'endOfPosts'  => esc_html__( '— You\'ve reached the beginning —', 'indigohouse-blog' ),
 			'newPosts'    => esc_html__( 'New stories loaded.', 'indigohouse-blog' ),
+			'allStories'  => esc_html__( 'Showing all stories.', 'indigohouse-blog' ),
+			/* translators: %s: category name */
+			'filteredOne' => esc_html__( 'Showing 1 story in %s.', 'indigohouse-blog' ),
+			/* translators: 1: number of stories, 2: category name */
+			'filtered'    => esc_html__( 'Showing %1$s stories in %2$s.', 'indigohouse-blog' ),
+			/* translators: %s: category name */
+			'noneLoaded'  => esc_html__( 'No %s stories on this page yet.', 'indigohouse-blog' ),
+			/* translators: %s: category name */
+			'seeAll'      => esc_html__( 'See all %s stories', 'indigohouse-blog' ),
+			'copied'      => esc_html__( 'Link copied', 'indigohouse-blog' ),
 		),
 	) );
 

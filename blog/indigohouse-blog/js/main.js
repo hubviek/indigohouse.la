@@ -135,11 +135,12 @@
     loadMoreWrap.className = 'load-more-wrap';
 
     var loadMoreBtn = document.createElement('button');
+    loadMoreBtn.type = 'button';
     loadMoreBtn.className = 'btn-load-more';
 
     /* i18n strings injected via wp_localize_script */
     var i18n = (window.indigoBlog && window.indigoBlog.i18n) || {};
-    loadMoreBtn.textContent = i18n.loadMore || 'Load More Stories';
+    loadMoreBtn.textContent = i18n.loadMore || 'Load more stories';
 
     loadMoreWrap.appendChild(loadMoreBtn);
 
@@ -194,6 +195,9 @@
           postsGrid.appendChild(fragment);
           currentPage = nextPage;
 
+          /* Let the category filter hide/show the new cards */
+          postsGrid.dispatchEvent(new CustomEvent('indigo:cards-added'));
+
           /* Update URL without reload */
           if (history.pushState) {
             history.pushState({ page: currentPage }, '', buildPageUrl(currentPage));
@@ -220,7 +224,7 @@
             showEndMessage();
           } else {
             loadMoreBtn.classList.remove('is-loading');
-            loadMoreBtn.textContent = i18n.loadMore || 'Load More Stories';
+            loadMoreBtn.textContent = i18n.loadMore || 'Load more stories';
           }
         })
         .catch(function () {
@@ -257,6 +261,122 @@
       }
     }
     return url;
+  }
+
+  /* -------------------------------------------------------------------------
+     5. CATEGORY FILTER — progressive enhancement
+     Without JS the chips are links to category pages. With JS they become
+     toggle buttons that filter the cards already on the page.
+  ------------------------------------------------------------------------- */
+  var filterNav = document.querySelector('[data-category-filter]');
+  var filterGrid = document.getElementById('posts-grid');
+
+  if (filterNav && filterGrid) {
+    var strings = (window.indigoBlog && window.indigoBlog.i18n) || {};
+    var statusEl = filterNav.querySelector('.category-filter__status');
+    var activeFilter = 'all';
+    var buttons = [];
+
+    var fmt = function (str) {
+      var args = Array.prototype.slice.call(arguments, 1);
+      var i = 0;
+      return String(str || '')
+        .replace(/%(\d)\$s/g, function (m, n) { return args[parseInt(n, 10) - 1]; })
+        .replace(/%s/g, function () { return args[i++]; });
+    };
+
+    /* Swap each link for a real <button>, keeping the category page URL */
+    filterNav.querySelectorAll('a.filter-chip').forEach(function (link) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = link.className;
+      btn.textContent = link.textContent;
+      btn.dataset.filter = link.dataset.filter;
+      btn.dataset.href = link.getAttribute('href');
+      btn.setAttribute('aria-pressed', link.dataset.filter === 'all' ? 'true' : 'false');
+      link.parentNode.replaceChild(btn, link);
+      buttons.push(btn);
+    });
+
+    var applyFilter = function (announce) {
+      var visible = 0;
+      filterGrid.querySelectorAll('.post-card').forEach(function (card) {
+        var wrap = card.parentElement && card.parentElement.classList.contains('reveal') ? card.parentElement : card;
+        var cats = (card.getAttribute('data-cats') || '').split(' ');
+        var show = activeFilter === 'all' || cats.indexOf(activeFilter) !== -1;
+        wrap.hidden = !show;
+        if (show) {
+          visible++;
+          wrap.classList.add('is-visible'); /* never leave a shown card invisible */
+        }
+      });
+
+      var active = buttons.filter(function (b) { return b.dataset.filter === activeFilter; })[0];
+      var name = active ? active.textContent : '';
+
+      if (!statusEl) return;
+      statusEl.textContent = '';
+
+      if (activeFilter === 'all') {
+        if (announce) statusEl.textContent = strings.allStories || 'Showing all stories.';
+        return;
+      }
+
+      /* Message + link to the full category page (the grid only holds loaded posts) */
+      var msg = visible === 1
+        ? fmt(strings.filteredOne || 'Showing 1 story in %s.', name)
+        : visible
+        ? fmt(strings.filtered || 'Showing %1$s stories in %2$s.', visible, name)
+        : fmt(strings.noneLoaded || 'No %s stories on this page yet.', name);
+      statusEl.appendChild(document.createTextNode(msg + ' '));
+      if (active && active.dataset.href) {
+        var a = document.createElement('a');
+        a.href = active.dataset.href;
+        a.textContent = fmt(strings.seeAll || 'See all %s stories', name);
+        statusEl.appendChild(a);
+      }
+    };
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeFilter = btn.dataset.filter;
+        buttons.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        applyFilter(true);
+      });
+    });
+
+    filterGrid.addEventListener('indigo:cards-added', function () { applyFilter(false); });
+  }
+
+  /* -------------------------------------------------------------------------
+     6. COPY LINK (share links on single posts)
+  ------------------------------------------------------------------------- */
+  if (navigator.clipboard && window.isSecureContext) {
+    document.querySelectorAll('.share-links__copy').forEach(function (btn) {
+      var label = btn.textContent.trim();
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        navigator.clipboard.writeText(btn.dataset.copyUrl || window.location.href).then(function () {
+          var i18n = (window.indigoBlog && window.indigoBlog.i18n) || {};
+          btn.textContent = i18n.copied || 'Link copied';
+          setTimeout(function () { btn.textContent = label; }, 2500);
+        });
+      });
+    });
+  }
+
+  /* -------------------------------------------------------------------------
+     7. NEWSLETTER — move focus to the result message after a signup
+  ------------------------------------------------------------------------- */
+  var nlMessage = document.getElementById('newsletter-message');
+  if (nlMessage && nlMessage.textContent.trim() && /[?&]newsletter=/.test(window.location.search)) {
+    /* After load: the browser's own jump to #newsletter would otherwise reset focus */
+    var focusMessage = function () { setTimeout(function () { nlMessage.focus(); }, 0); };
+    if (document.readyState === 'complete') { focusMessage(); } else { window.addEventListener('load', focusMessage); }
   }
 
 })();

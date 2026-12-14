@@ -9,12 +9,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'INDIGO_BLOG_VERSION', '1.0.0' );
+define( 'INDIGO_BLOG_VERSION', '2.0.0' );
 
 /* Load inc files */
 require get_template_directory() . '/inc/enqueue.php';
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/template-tags.php';
+require get_template_directory() . '/inc/journal.php';
+if ( is_admin() ) {
+	require get_template_directory() . '/inc/admin-tools.php';
+}
 
 /**
  * Theme setup

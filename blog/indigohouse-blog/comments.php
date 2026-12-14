@@ -69,7 +69,9 @@ if ( post_password_required() ) {
 
 	<?php
 	comment_form( array(
-		'title_reply'          => esc_html__( 'Leave a Comment', 'indigohouse-blog' ),
+		'title_reply'          => esc_html__( 'Leave a comment or ask a question', 'indigohouse-blog' ),
+		'title_reply_before'   => '<h2 id="reply-title" class="comment-reply-title">',
+		'title_reply_after'    => '</h2>',
 		'title_reply_to'       => esc_html__( 'Reply to %s', 'indigohouse-blog' ),
 		'cancel_reply_link'    => esc_html__( 'Cancel reply', 'indigohouse-blog' ),
 		'label_submit'         => esc_html__( 'Post Comment', 'indigohouse-blog' ),
