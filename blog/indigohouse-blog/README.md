@@ -1,7 +1,29 @@
-# Indigo House Blog — Theme Documentation
+# Indigo House Journal — Theme Documentation (v2.0)
 
-Classic WordPress theme for the Indigo House blog (blog.indigohouse.la).  
-Minimal luxury aesthetic: indigo navy + aged gold, Playfair Display headlines, Instrument Sans body.
+Classic WordPress theme for the Indigo House Journal (blog.indigohouse.la).  
+Image-led layout: navy `#142B45` + gold `#D9BF8C`, Playfair Display headings, Jost body text (17px / 1.6).
+
+## Home page, top to bottom
+
+1. Header — logo, category menu, **Book direct** button (navy).
+2. Intro — site title (H1) and tagline.
+3. Featured story — sticky post if set, else the newest post, with image, category, excerpt, read time and **Read the guide**.
+4. This week's tip — sand box, edited in the Customizer; hidden when empty.
+5. Latest stories — category filter + 3/2/1-column photo cards. While fewer than 7 posts are published, the featured post also appears in the grid so it is never empty.
+6. Stay with us — Deluxe Double photo, **Book direct** + **Ask on WhatsApp**.
+7. Newsletter — "Get our monthly Luang Prabang letter". Signups are emailed to the hotel and listed under **Tools → Journal setup**.
+8. Gallery strip — 4 photos, then the footer.
+
+Single posts: featured image, read time, share links (Facebook, WhatsApp, copy link), a compact Stay with us box, comments, and 3 related posts from the same category.
+
+Rate wording used everywhere: "our direct rate is never higher than a third party's". Never write "always lower".
+
+## Tools → Journal setup (one-time)
+
+1. **Create categories** — Things to do, Food & coffee, Culture, Travel tips, Hotel news, plus a "Journal categories" header menu.
+2. **Update title and tagline** — "Indigo House Journal" / "Travel stories from the heart of Luang Prabang".
+3. **Turn bold section titles into headings** — preview first, then apply. The original of every changed post is saved as a revision (Edit post → Revisions) so it can be restored.
+4. **Newsletter signups** — every address, ready to copy into your mailing list.
 
 ---
 
@@ -40,7 +62,7 @@ Work through these steps in order after activation.
 Go to **Settings → Reading**.
 
 - Set **"Blog pages show at most"** to **9** posts per page.  
-  This fills the desktop 3-column grid evenly and keeps pagination clean.
+  This fills the desktop 3-column grid evenly (3 rows) and keeps pagination clean.
 - If you have a static front page, make sure a **Posts page** is assigned so WordPress uses `home.php`.
 
 ---
@@ -54,14 +76,23 @@ Go to **Appearance → Customize → Indigo House Settings**.
 | Setting | Description | Default |
 |---------|-------------|---------|
 | Main Site URL | Full URL of the main Indigo House website. Used in nav links and footer. | `https://indigohouse.la` |
-| Booking Engine URL | Direct link to the booking engine. Used in all "Book Direct" buttons. | `https://live.ipms247.com/booking/book-rooms-288738` |
+| Booking Engine URL | Direct link to the booking engine. Used in all "Book direct" buttons. | `https://live.ipms247.com/booking/book-rooms-288738` |
 
 #### Contact Details
 
 | Setting | Description | Example |
 |---------|-------------|---------|
 | Phone Number | With country code. Shown in mobile drawer and footer. | `+8562012345678` |
-| WhatsApp Number | Digits only (no `+`). Used in `wa.me/` link. | `8562012345678` |
+| WhatsApp Number | Digits only (no `+`). Used in `wa.me/` link. Default `8562091222818`. | `8562091222818` |
+
+#### This week's tip / Stay with us / Gallery strip / Newsletter
+
+| Section | Fields |
+|---------|--------|
+| This week's tip | Heading, tip text (empty = hidden), optional link and link text. Change weekly. |
+| Stay with us | Room photo (default: Deluxe Double from indigohouse.la) and its alt text. |
+| Gallery strip | 4 photos and their alt text (defaults from indigohouse.la). Upload your own to the Media Library for faster loading. |
+| Newsletter | Email address that receives each signup (default `sales@indigohouse.la`). Install **WP Mail SMTP** so these emails are delivered reliably. |
 
 #### Social Links
 
@@ -124,12 +155,12 @@ The **Ready to Visit?** booking card is hard-coded below all widgets and always 
 
 ### 6. Featured / Hero Post
 
-The blog index (`home.php`) shows a large featured card at the top.
+The journal home (`home.php`) shows a large featured story at the top.
 
-- **Sticky post (preferred):** Edit any post → sidebar → check **Stick this post to the front page**. The most recent sticky post becomes the hero.
-- **Fallback:** If no sticky post exists, the most recently published post is used automatically.
+- **Sticky post:** Edit any post → check **Stick this post to the front page** to feature it.
+- **Default:** the most recently published post.
 
-The featured post is also skipped in the grid below it to avoid duplication.
+With 7 or more published posts, the featured post is left out of the grid below (in the query, so pagination stays even). With fewer, it also appears in the grid.
 
 ---
 
@@ -139,7 +170,7 @@ Every post should have a featured image set.
 
 | Image size | Dimensions | Used in |
 |------------|------------|---------|
-| `indigo-card` | 700 × 438 px (cropped) | Post grid cards |
+| `indigo-card` | 700 × 438 px (cropped, 16:10) | Post grid cards |
 | `indigo-hero` | 1200 × 675 px (cropped) | Featured post, single post hero |
 
 Upload images at least 1200 × 675 px so both sizes are generated cleanly.  
@@ -164,7 +195,7 @@ H1 — set by WordPress (post title field, rendered in the hero)
 H2 — major section headings  (Playfair Display, large)
 H3 — sub-headings            (Playfair Display, medium)
 
-Blockquote — Cormorant italic, gold left border — use for pull quotes
+Blockquote — Playfair Display italic, gold left border — use for pull quotes
 
 <!--nextpage-->  — inserts a page break if the post is very long
 ```
@@ -254,8 +285,8 @@ indigohouse-blog/
 ├── style.css                 All CSS (design tokens → responsive breakpoints)
 ├── functions.php             Theme setup entry point
 ├── index.php                 WordPress fallback template
-├── home.php                  Blog posts index (hero + featured + grid + sidebar)
-├── single.php                Single post (hero + content + author + CTA + comments)
+├── home.php                  Journal home (intro, featured, tip, grid, stay, newsletter, gallery)
+├── single.php                Single post (hero, content, share, stay box, author, comments, related)
 ├── page.php                  Static pages
 ├── archive.php               Category / tag / date / author archives
 ├── search.php                Search results
@@ -266,18 +297,28 @@ indigohouse-blog/
 ├── searchform.php            Accessible search form
 ├── comments.php              Comments list, pagination, reply form
 ├── template-parts/
-│   ├── content.php           Post card used in all loops
+│   ├── content.php           Story card used in all grids (H3 title, read time)
 │   ├── content-single.php    Full article body (used in single.php)
 │   ├── content-none.php      Empty-state message
-│   └── featured-hero.php     Standalone featured post partial
+│   ├── posts-grid.php        Grid + pagination
+│   ├── category-filter.php   Filter buttons above the home grid
+│   ├── weekly-tip.php        This week's tip box
+│   ├── stay-with-us.php      Room photo + Book direct / WhatsApp (full and compact)
+│   ├── newsletter.php        Monthly letter signup form
+│   ├── gallery-strip.php     4-photo strip above the footer
+│   ├── share-links.php       Facebook / WhatsApp / copy link
+│   ├── related-posts.php     3 related posts (same category first)
+│   └── featured-hero.php     Standalone featured post partial (unused)
 ├── inc/
+│   ├── journal.php           Helpers, home query, newsletter signup handler
+│   ├── admin-tools.php       Tools → Journal setup page
 │   ├── customizer.php        All Customizer panels / settings / controls
 │   ├── template-tags.php     indigo_reading_time(), indigo_posted_on(),
 │   │                         indigo_category_eyebrow(), indigo_post_thumbnail(),
 │   │                         indigo_posts_pagination()
 │   └── enqueue.php           Google Fonts, style.css, main.js, wp_localize_script
 ├── js/
-│   └── main.js               Scroll nav, drawer, reveal animations, Load More
+│   └── main.js               Nav, drawer, reveal, Load more, category filter, copy link
 ├── languages/
 │   └── indigohouse-blog.pot  Translation template
 └── screenshot.png            Theme preview (1200 × 900 px)

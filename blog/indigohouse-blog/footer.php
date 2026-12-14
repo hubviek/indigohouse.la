@@ -20,7 +20,7 @@
 					<?php endif; ?>
 				</a>
 				<p class="footer-tagline">
-					<?php esc_html_e( 'A heritage hotel in the heart of Luang Prabang, where quiet luxury meets the soul of Laos.', 'indigohouse-blog' ); ?>
+					<?php esc_html_e( 'Travel stories from the heart of Luang Prabang, by the team at Indigo House.', 'indigohouse-blog' ); ?>
 				</p>
 				<div class="footer-social">
 					<?php $fb = get_theme_mod( 'indigo_facebook', '' ); ?>
@@ -53,7 +53,7 @@
 					<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Journal', 'indigohouse-blog' ); ?></a></li>
 					<li><a href="<?php echo esc_url( get_theme_mod( 'indigo_main_site_url', 'https://indigohouse.la' ) ); ?>"><?php esc_html_e( 'Main Site', 'indigohouse-blog' ); ?></a></li>
 					<li><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>"><?php esc_html_e( 'All Stories', 'indigohouse-blog' ); ?></a></li>
-					<li><a href="<?php echo esc_url( get_theme_mod( 'indigo_booking_url', 'https://live.ipms247.com/booking/book-rooms-288738' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Book Direct', 'indigohouse-blog' ); ?></a></li>
+					<li><a href="<?php echo esc_url( indigo_booking_url() ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Book Direct', 'indigohouse-blog' ); ?></a></li>
 				</ul>
 				<?php endif; ?>
 			</div>
@@ -62,13 +62,13 @@
 			<div class="footer-contact">
 				<h3 class="footer-col-title"><?php esc_html_e( 'Contact', 'indigohouse-blog' ); ?></h3>
 				<?php $phone = get_theme_mod( 'indigo_phone', '' ); ?>
-				<?php $wa    = get_theme_mod( 'indigo_whatsapp', '' ); ?>
+				<?php $wa    = indigo_whatsapp_url(); ?>
 				<p>
 					<?php if ( $phone ) : ?>
 					<a href="tel:<?php echo esc_attr( $phone ); ?>"><?php echo esc_html( $phone ); ?></a><br>
 					<?php endif; ?>
 					<?php if ( $wa ) : ?>
-					<a href="https://wa.me/<?php echo esc_attr( $wa ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'WhatsApp', 'indigohouse-blog' ); ?></a><br>
+					<a href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'WhatsApp', 'indigohouse-blog' ); ?></a><br>
 					<?php endif; ?>
 					<a href="<?php echo esc_url( get_theme_mod( 'indigo_main_site_url', 'https://indigohouse.la' ) ); ?>"><?php esc_html_e( 'indigohouse.la', 'indigohouse-blog' ); ?></a>
 				</p>
@@ -82,11 +82,11 @@
 					<?php esc_html_e( 'Luang Prabang', 'indigohouse-blog' ); ?><br>
 					<?php esc_html_e( 'Laos PDR', 'indigohouse-blog' ); ?><br>
 					<br>
-					<a href="<?php echo esc_url( get_theme_mod( 'indigo_booking_url', 'https://live.ipms247.com/booking/book-rooms-288738' ) ); ?>"
+					<a href="<?php echo esc_url( indigo_booking_url() ); ?>"
 					   target="_blank"
 					   rel="noopener noreferrer"
 					   style="color:var(--aged-gold);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:1px;">
-						<?php esc_html_e( 'Book Your Stay ↗', 'indigohouse-blog' ); ?>
+						<?php esc_html_e( 'Book direct', 'indigohouse-blog' ); ?>
 					</a>
 				</p>
 			</div>

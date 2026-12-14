@@ -13,7 +13,8 @@
 		<?php the_post_thumbnail( 'indigo-hero', array(
 			'fetchpriority' => 'high',
 			'loading'       => 'eager',
-			'alt'           => the_title_attribute( array( 'echo' => false ) ),
+			'alt'           => indigo_thumbnail_alt(),
+			'sizes'         => '(min-width: 760px) 720px, 100vw',
 		) ); ?>
 	</div>
 	<?php endif; ?>
